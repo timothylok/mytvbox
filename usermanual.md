@@ -59,7 +59,7 @@ The TV has its own song browser, driven by the remote:
 | Key | While a song plays | Nothing playing |
 |---|---|---|
 | OK | pause / resume | open the song browser |
-| hold OK (or Menu) | switch between karaoke and original vocals | TV settings (Menu) |
+| hold OK (or Menu) | switch between karaoke and original vocals; the mode stays for every following song (and after a restart) until you switch it again | TV settings (Menu) |
 | Back | open the song browser | - |
 | Left | back 10 seconds | - |
 | Right | skip to the next song | - |

@@ -411,6 +411,7 @@ public class MainActivity extends Activity implements Server.Host {
         });
 
         prefs = getSharedPreferences("karaoke", MODE_PRIVATE);
+        vocalOn = prefs.getBoolean("vocal_on", false);       // last mode (karaoke / vocal) survives restarts
         if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 42);   // Android 13+: the foreground-service notification needs it
         }
@@ -853,8 +854,7 @@ public class MainActivity extends Activity implements Server.Host {
             Library.Song s = lib.byId(it.songId);
             Storage st = storage;
             if (s == null || st == null || s.audioH.isEmpty()) continue;     // song gone from the list: skip it
-            currentSongId = s.id;
-            vocalOn = false;
+            currentSongId = s.id;                                 // vocalOn is kept: the last mode carries over to the next song
             String vstem = s.video.isEmpty() ? "" : s.video.substring(s.video.lastIndexOf('/') + 1).replaceFirst("\\.[^.]+$", "");
             startFile(st.uri(s.audioH), s.videoH.isEmpty() ? null : st.uri(s.videoH), null, vstem, s.file.toLowerCase(java.util.Locale.ROOT).endsWith(".mp4"));
             Prefetcher.Result pre = prefetcher.take(s.id);
@@ -1078,7 +1078,7 @@ public class MainActivity extends Activity implements Server.Host {
             case "resume": if (cPaused) { player.play(); cPaused = false; } break;
             case "skip": if (cPlaying || cPaused) playNext(); break;
             case "restart": if (cPlaying || cPaused) player.seekTo(0); break;
-            case "vocal": vocalOn = !vocalOn; applyChannel(); break;
+            case "vocal": vocalOn = !vocalOn; if (prefs != null) prefs.edit().putBoolean("vocal_on", vocalOn).apply(); applyChannel(); break;
             case "flip":
                 if (!currentSongId.isEmpty()) {
                     if (!flipped.remove(currentSongId)) flipped.add(currentSongId);
