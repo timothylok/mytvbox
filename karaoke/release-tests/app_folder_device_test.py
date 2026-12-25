@@ -14,7 +14,7 @@ a song copied there is found by a rescan (with its lyric file) -> it plays -> th
 -> phones still need the pairing token (401 without it) -> the OK key on the TV never leaves the app on a dead
 "choose folder" screen -> no crash in logcat.
 
-usage:  python app_folder_device_test.py --device 192.168.3.97:2025 [--adb PATH] [--token T]
+usage:  python app_folder_device_test.py --device <box-ip>:<port> [--adb PATH] [--token T]
 """
 import argparse, json, os, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
 

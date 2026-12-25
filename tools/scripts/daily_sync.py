@@ -52,7 +52,7 @@ KARAOKE = r"D:\ai\Karaoke"
 PKG = "com.superghosttim.karaokeking"
 TARGETS = {
     # addr = last known adb address; mdns = the box's wireless-debugging name (its serial); usb_uuid = the drive that holds the songs
-    "google": {"addr": "192.168.3.101:2025", "mdns": "adb-1e5517831b69e12c", "usb_uuid": "85F8-1509"},   # SD card (the old WDC USB drive A6D0-F59E is failing: do not use)
+    "google": {"addr": "192.168.3.143:2025", "mdns": "adb-1e5517831b69e12c", "usb_uuid": "85F8-1509"},   # SD card (the old WDC USB drive A6D0-F59E is failing: do not use)
     # Android 10 box: internal storage only (~25 GB, shared with the system), so it cannot hold the whole library. "limited": push the newest
     # songs first and leave "reserve_gb" free; whatever does not fit is skipped (counted in last_run.json targets.old.skipped_space).
     "old": {"addr": "192.168.3.79:5555", "mdns": None, "usb_uuid": None, "limited": True, "reserve_gb": 2.5},

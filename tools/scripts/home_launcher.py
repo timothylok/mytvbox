@@ -1,9 +1,9 @@
 r"""
 Switch which launcher is the home screen on the Google TV box (adb), without uninstalling anything.
 
-    python tools\scripts\home_launcher.py ours   --device 192.168.3.97:2025    # our launcher (com.setupbox.launcher)
-    python tools\scripts\home_launcher.py google --device 192.168.3.97:2025    # restore the Google TV launcher
-    python tools\scripts\home_launcher.py status --device 192.168.3.97:2025
+    python tools\scripts\home_launcher.py ours   --device <box-ip>:<port>    # our launcher (com.setupbox.launcher)
+    python tools\scripts\home_launcher.py google --device <box-ip>:<port>    # restore the Google TV launcher
+    python tools\scripts\home_launcher.py status --device <box-ip>:<port>
 
 Why "ours" also disables the Google TV launcher: on this box the HOME key starts Google's home screen by its exact component name,
 so setting our launcher as the default home app (role + preferred activity) is not enough. `pm disable-user` is reversible:

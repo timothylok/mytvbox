@@ -8,7 +8,7 @@ Sequence: OK on the idle screen opens the browser -> Back closes it -> OK x3 rea
 playing and closes the browser -> Back while it plays opens the browser again (the song keeps playing) -> OK x3 adds a second song to the queue ->
 holding OK queues a third -> Back x3 closes the browser -> no crash in logcat.
 
-usage:  python tv_browser_device_test.py --device 192.168.3.97:2025 [--adb PATH] [--token T]
+usage:  python tv_browser_device_test.py --device <box-ip>:<port> [--adb PATH] [--token T]
 """
 import argparse, json, os, re, subprocess, sys, time, urllib.request, urllib.error
 

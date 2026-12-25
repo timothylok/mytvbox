@@ -1,12 +1,12 @@
 # Google TV box (`Google_TV`) - hardware spec
 
 Queried over adb on 2026-11-20 (`getprop`, `/proc/cpuinfo`, `/proc/meminfo`, `df`, `dumpsys SurfaceFlinger`).
-Address at the time: `192.168.3.101:2025` (wireless debugging; IP and port change, find them with `adb mdns services`, name `adb-1e5517831b69e12c`).
+Address on 2026-12-25: `192.168.3.143:2025` (was .97, .101, .106, .110 earlier) (wireless debugging; IP and port change, find them with `adb mdns services`, name `adb-1e5517831b69e12c`).
 
 | Item | Value |
 |---|---|
 | Model | Google_TV (manufacturer Google) |
-| Android | 16 (API 36) |
+| Android | 16 (API 36) by `getprop` on 2026-11-20 and again on 2026-12-25; the user said 14 (API 34) on 2026-11-23 and HANDOFF.md still says 14. Unresolved: re-check with `adb shell getprop ro.build.version.sdk` and fix the wrong doc |
 | SoC | Rockchip **RK3528** (`ro.board.platform=rk3528`) |
 | CPU | 4x ARM **Cortex-A53** (CPU part 0xd03, ARMv7 rev 4), max 1.416 GHz, NEON/VFPv4, AES/SHA/CRC32 |
 | Userland | **32-bit only**: ABIs `armeabi-v7a`, `armeabi` (no arm64) |
