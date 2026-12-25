@@ -84,7 +84,8 @@ def find_box():
     m = re.search(re.escape(MDNS) + r"\S*\s+\S+\s+(\d+\.\d+\.\d+\.\d+:\d+)", o) if c == 0 else None
     cands = [m.group(1)] if m else []
     try:
-        cands.append(json.load(open(os.path.join(LOGS, "box_address.json"), encoding="utf-8")).get("addr", ""))
+        saved = json.load(open(os.path.join(LOGS, "box_address.json"), encoding="utf-8"))
+        cands.append(saved.get("google") or saved.get("addr", ""))
     except Exception:
         pass
     cands.append(FALLBACK)
