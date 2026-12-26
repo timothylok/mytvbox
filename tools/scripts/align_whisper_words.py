@@ -96,6 +96,7 @@ def build(words, lyric_lines):
     for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
         for k in range(blk.size):
             anchor[blk.b + k] = heard[blk.a + k][1:]
+    used = {v[0] for v in anchor.values()}       # start times of the heard characters that matched a lyric character
     print(f"matched {len(anchor)} of {len(b)} lyric characters ({len(heard)} heard)", file=sys.stderr)
 
     timed, base = [], 0                          # per line: (st list) or None when not heard
@@ -142,6 +143,21 @@ def build(words, lyric_lines):
         prev_end = next((timed[p][-1] for p in range(i - 1, -1, -1) if timed[p] is not None), 0.0)
         nxt = timed[j][0] - 0.3 if j < len(lines) else None
         total = sum(len(lines[r]) for r in run)
+        # Whisper often HEARS the line but writes other words (等着你重頭再來過 heard as 我跟著你悄悄在難過): those
+        # characters match nothing, yet their times show when the line is sung. Use them when they fall in the gap.
+        gap_hi = (nxt + 0.3 - LEAD) if nxt is not None else float("inf")
+        extra = [h for h in heard if h[1] not in used and prev_end - 0.2 <= h[1] < gap_hi - 0.3]
+        if total and len(extra) >= max(2, 0.3 * total):
+            lo, hi = extra[0][1], min(extra[-1][2], gap_hi - 0.3)
+            if hi - lo >= 0.1 * total:
+                ch = (hi - lo) / total
+                t0 = lo
+                for r in run:
+                    n = len(lines[r])
+                    est[r] = [t0 + ch * k for k in range(n + 1)]
+                    t0 += ch * n
+                i = j
+                continue
         if nxt is None:                          # nothing sung after: start right after the previous line
             t0, ch = prev_end + 0.5, CH
         else:
