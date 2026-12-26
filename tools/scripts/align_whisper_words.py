@@ -8,7 +8,9 @@ e.g. Cantonese singing, where Whisper's forced alignment rejects the lyric text)
   4. writes an enhanced LRC:  [mm:ss.xx]<mm:ss.xx>c<mm:ss.xx>c...<end>   (line time = first character - 1 s)
 
 The lyrics must be the text actually sung (one line per row, no credits). Credit lines / timestamps are not written.
-Lines with fewer than 30 % of their characters heard are written as plain "[mm:ss.xx]text" at the previous line's end.
+Heard and lyric characters are compared in Simplified Chinese (opencc t2s), since Whisper writes Simplified.
+Lines with fewer than 30 % of their characters heard get estimated character times placed just BEFORE the next sung
+line (not right after the previous one, which made the highlight run through instrumental breaks).
 It does NOT run clean_aligned.py (that compares with the old lyric file's line times, which are the very thing that is
 wrong); instead it reports the first-vocal onset so you can sanity-check line 1.
 
@@ -26,6 +28,8 @@ ALIGN_PY = os.path.join(TOOLS, "align-venv", "Scripts", "python.exe")
 CH = 0.35        # seconds per character for unmatched edges
 LEAD = 1.0       # a line starts this long before its first sung character
 MIN_SHARE = 0.3  # a line needs this share of its characters heard
+MAX_CHAR = 2.0   # s: a heard word lasting longer than this per character starts late (Whisper put its start in the
+                 # music before it: 小 heard 181.4-187.1 s stretched 小酒窩長睫毛 over 9 s); its start moves up to the end
 
 STRIP = re.compile(r"[\s?？!！,，.。、;；:：~～\"'“”‘’…-]")
 TURN = re.compile(r"[(（][^)）]*[)）]")
@@ -33,6 +37,26 @@ TURN = re.compile(r"[(（][^)）]*[)）]")
 
 def clean(line):
     return STRIP.sub("", TURN.sub("", line))
+
+
+_T2S = {}
+try:
+    import opencc
+    _CC = opencc.OpenCC("t2s")
+except Exception:                                # no opencc: compare characters as they are (old behaviour)
+    _CC = None
+
+
+def simp(c):
+    """One character in Simplified Chinese (same length, so positions keep lining up); unchanged without opencc."""
+    if _CC is None:
+        return c
+    r = _T2S.get(c)
+    if r is None:
+        r = _CC.convert(c)
+        r = r if len(r) == 1 else c
+        _T2S[c] = r
+    return r
 
 
 def stamp(t, bracket):
@@ -57,29 +81,34 @@ def build(words, lyric_lines):
     heard = []                                   # (char, start, end); multi-char words are split evenly
     for s, e, t in words:
         t = t.strip()
+        if not t:
+            continue
+        s = max(s, e - MAX_CHAR * len(t))
         for k, c in enumerate(t):
             heard.append((c, s + (e - s) * k / len(t), s + (e - s) * (k + 1) / len(t)))
     lines = [clean(l) for l in lyric_lines]
     flat = [(i, c) for i, l in enumerate(lines) for c in l]
-    a = "".join(h[0] for h in heard)
-    b = "".join(c for _, c in flat)
+    # Whisper writes Simplified (后, 还) while lyric files are often Traditional (後, 還): compare both in Simplified,
+    # otherwise whole lines go unmatched (如果雨之後 heard as 与之后 matched 1 of 5 characters)
+    a = "".join(simp(h[0]) for h in heard)
+    b = "".join(simp(c) for _, c in flat)
     anchor = {}
     for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
         for k in range(blk.size):
             anchor[blk.b + k] = heard[blk.a + k][1:]
     print(f"matched {len(anchor)} of {len(b)} lyric characters ({len(heard)} heard)", file=sys.stderr)
 
-    out, base, prev_end, plain = [], 0, 0.0, 0
+    timed, base = [], 0                          # per line: (st list) or None when not heard
     for i, line in enumerate(lines):
         n = len(line)
         an = {k - base: anchor[k] for k in range(base, base + n) if k in anchor}
         base += n
         if not n:
+            timed.append(None)
             continue
         if len(an) < max(2, MIN_SHARE * n):
-            out.append(stamp(prev_end, True) + lyric_lines[i].strip())
-            plain += 1
-            print(f"  line {i + 1} not heard ({len(an)}/{n}), left plain: {lyric_lines[i].strip()}", file=sys.stderr)
+            timed.append(None)
+            print(f"  line {i + 1} not heard ({len(an)}/{n}), placed just before the next sung line: {lyric_lines[i].strip()}", file=sys.stderr)
             continue
         ks = sorted(an)
         st = [0.0] * (n + 1)
@@ -95,7 +124,52 @@ def build(words, lyric_lines):
         st[n] = an[ks[-1]][1] if ks[-1] == n - 1 else st[n - 1] + CH
         for k in range(1, n + 1):
             st[k] = max(st[k], st[k - 1] + 0.02)
-        prev_end = st[n]
+        timed.append(st)
+
+    # Lines Whisper did not hear used to start at the previous line's end, so the highlight swept them through
+    # the silence that follows (instrumental break). Place each run of unheard lines at the END of the gap,
+    # right before the next sung line, CH s per character (squeezed if the gap is short).
+    est = {}
+    i = 0
+    while i < len(lines):
+        if timed[i] is not None or not lines[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(lines) and (timed[j] is None):
+            j += 1
+        run = [r for r in range(i, j) if lines[r]]
+        prev_end = next((timed[p][-1] for p in range(i - 1, -1, -1) if timed[p] is not None), 0.0)
+        nxt = timed[j][0] - 0.3 if j < len(lines) else None
+        total = sum(len(lines[r]) for r in run)
+        if nxt is None:                          # nothing sung after: start right after the previous line
+            t0, ch = prev_end + 0.5, CH
+        else:
+            span = max(0.0, nxt - prev_end - 0.2)
+            ch = min(CH, span / total) if total else CH
+            t0 = nxt - ch * total
+        for r in run:
+            n = len(lines[r])
+            if ch < 0.05:                        # no room at all: plain line at the previous end
+                est[r] = None
+                continue
+            est[r] = [t0 + ch * k for k in range(n + 1)]
+            t0 += ch * n
+        i = j
+
+    out, plain = [], 0
+    for i, line in enumerate(lines):
+        if not line:
+            continue
+        st = timed[i]
+        if st is None:
+            plain += 1
+            st = est.get(i)
+            if st is None:
+                prev_end = next((timed[p][-1] for p in range(i - 1, -1, -1) if timed[p] is not None), 0.0)
+                out.append(stamp(prev_end, True) + lyric_lines[i].strip())
+                continue
+        n = len(line)
         out.append(stamp(st[0] - LEAD, True) + "".join(stamp(st[k], False) + line[k] for k in range(n)) + stamp(st[n], False))
     return out, plain
 

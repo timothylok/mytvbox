@@ -7556,3 +7556,29 @@
 2026-12-26 19:50:06,years,D:\ai\GetVideo\Cantopop\MC\【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive -> 2026
 2026-12-26 19:50:06,years,D:\ai\GetVideo\Cantopop\MC\【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707 -> 2026
 2026-12-26 19:50:18,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 10 songs (494 MB), failed 0, box connected, rescan app not running (it scans at start), 58 min; ATTENTION: TV not idle (a song is playing or paused): nothing pushed; will retry at the next trigger"
+2026-12-26 20:01:58,sync,,,ok,run started
+2026-12-26 20:02:20,years,D:\ai\GetVideo\Cantopop\MC\【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive -> 2026
+2026-12-26 20:02:20,years,D:\ai\GetVideo\Cantopop\MC\【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707 -> 2026
+2026-12-26 20:02:34,lrc,D:\ai\Karaoke\Mandarin\Eric Chou\Eric周興哲《如果雨之後 The Chaos After You》Official Music Video.lrc,/storage/85F8-1509/Android/data/com.superghosttim.karaokeking/files/Karaoke/Mandarin/Eric Chou/Eric周興哲《如果雨之後 The Chaos After You》Official Music Video.lrc,ok,5896 bytes
+2026-12-26 20:02:34,meta,D:\ai\Karaoke\titles.txt,/storage/85F8-1509/Android/data/com.superghosttim.karaokeking/files/Karaoke/titles.txt,ok,
+2026-12-26 20:03:05,rescan,,,ok,songCount 388 -> 388
+2026-12-26 20:03:05,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 11 songs (494 MB), failed 0, box connected, rescan ok (388 -> 388 songs), 59 min"
+2026-12-26 20:08:18,align,,/d/ai/Karaoke/Mandarin/JJ Lin/林俊傑 JJ Lin【小酒窩 Dimples】（合唱：蔡卓妍 A-Sa）官方完整版 MV.lrc,ok,whisper-words redo with user-updated plain lyrics; user plain file in tools/align_out/orig
+2026-12-26 20:08:18,sync,,,ok,run started
+2026-12-26 20:08:38,years,D:\ai\GetVideo\Cantopop\MC\【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive -> 2026
+2026-12-26 20:08:38,years,D:\ai\GetVideo\Cantopop\MC\【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707 -> 2026
+2026-12-26 20:08:49,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 11 songs (494 MB), failed 0, box connected, rescan ok (388 -> 388 songs), 60 min; ATTENTION: TV not idle (a song is playing or paused): nothing pushed; will retry at the next trigger"
+2026-12-26 20:13:56,align,,Mandarin/Eric Chou/如果雨之後,ok,redo: t2s matching + unheard lines before next line (line 8 fixed); line 1 starts 58.2 s by hand
+2026-12-26 20:13:56,align,,Mandarin/JJ Lin/小酒窩,ok,redo with t2s matching
+2026-12-26 20:15:09,align,,Mandarin/Eric Chou/如果雨之後,ok,"redo: t2s matching, unheard lines placed before next line (line 8 no longer swept through the 1:23 break); line 1 at 58.2 s by hand"
+2026-12-26 20:15:09,align,,Mandarin/JJ Lin/小酒窩,ok,"redo: t2s matching, long-word start cap; final chorus repeat added to the user text (sung twice)"
+2026-12-26 20:15:09,sync,,,ok,run started
+2026-12-26 20:15:26,years,D:\ai\GetVideo\Cantopop\MC\【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive -> 2026
+2026-12-26 20:15:26,years,D:\ai\GetVideo\Cantopop\MC\【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707 -> 2026
+2026-12-26 20:15:36,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 11 songs (494 MB), failed 0, box connected, rescan ok (388 -> 388 songs), 60 min; ATTENTION: TV not idle (a song is playing or paused): nothing pushed; will retry at the next trigger"
+2026-12-26 20:15:36,sync,,,ok,run started
+2026-12-26 20:15:54,years,D:\ai\GetVideo\Cantopop\MC\【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive -> 2026
+2026-12-26 20:15:54,years,D:\ai\GetVideo\Cantopop\MC\【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707 -> 2026
+2026-12-26 20:16:05,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 11 songs (494 MB), failed 0, box connected, rescan ok (388 -> 388 songs), 60 min; ATTENTION: TV not idle (a song is playing or paused): nothing pushed; will retry at the next trigger"
+2026-12-26 20:16:15,push,D:/ai/Karaoke/Mandarin/Eric Chou/Eric周興哲《如果雨之後 The Chaos After You》Official Music Video.lrc,/storage/85F8-1509/Android/data/com.superghosttim.karaokeking/files/Karaoke/Mandarin/Eric Chou/Eric周興哲《如果雨之後 The Chaos After You》Official Music Video.lrc,ok,"lrc pushed by adb while a song played (.part+mv, md5 match)"
+2026-12-26 20:16:16,push,D:/ai/Karaoke/Mandarin/JJ Lin/林俊傑 JJ Lin【小酒窩 Dimples】（合唱：蔡卓妍 A-Sa）官方完整版 MV.lrc,/storage/85F8-1509/Android/data/com.superghosttim.karaokeking/files/Karaoke/Mandarin/JJ Lin/林俊傑 JJ Lin【小酒窩 Dimples】（合唱：蔡卓妍 A-Sa）官方完整版 MV.lrc,ok,"lrc pushed by adb while a song played (.part+mv, md5 match)"
