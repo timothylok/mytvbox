@@ -1,4 +1,4 @@
-"""Append-only history of what the tool scripts processed: D:\\ai\\setupbox\\processed.csv (committed to git).
+"""Append-only history of what the tool scripts processed: D:\\ai\\KaraokeKingApp\\processed.csv (committed to git).
 
     from ledger import log
     log("karaoke", source_path, output_path, "ok", "optional note")
