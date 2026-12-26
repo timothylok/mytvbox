@@ -12,6 +12,9 @@ Exit code 0 = OK, 1 = problems.   usage: python health_pass.py [--no-box]
 """
 import datetime, json, os, re, shutil, subprocess, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from logroll import roll_daily
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 LOGS = os.path.join(ROOT, "logs")
 ADB = os.path.join(ROOT, "tools", "sdk", "platform-tools", "adb.exe")
@@ -149,6 +152,7 @@ def main():
     head = "OK" if not problems else "PROBLEMS"
     body = [f"{head}  ({now})"] + ["PROBLEM: " + p for p in problems] + ["  " + n for n in notes]
     open(os.path.join(LOGS, "health_pass.txt"), "w", encoding="utf-8").write("\n".join(body) + "\n")
+    roll_daily(os.path.join(LOGS, "health_history.log"))
     open(os.path.join(LOGS, "health_history.log"), "a", encoding="utf-8").write(f"{now} {head} {len(problems)} problem(s)\n")
     print("\n".join(body))
     sys.exit(1 if problems else 0)

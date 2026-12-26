@@ -7551,3 +7551,8 @@
 2026-12-26 13:09:43,rescan,,,skipped,app not running
 2026-12-26 13:09:43,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 10 songs (494 MB), failed 0, box connected, rescan app not running (it scans at start), 57 min"
 2026-12-26 17:56:04,sync,192.168.3.79:5555,,skipped,box unreachable
+2026-12-26 19:49:43,quarantine,Mandarin/Eric Chou/Eric周興哲《如果雨之後 The Chaos After You》Official Music Video,,ok,released by hand
+2026-12-26 19:49:43,sync,,,ok,run started
+2026-12-26 19:50:06,years,D:\ai\GetVideo\Cantopop\MC\【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive -> 2026
+2026-12-26 19:50:06,years,D:\ai\GetVideo\Cantopop\MC\【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707 -> 2026
+2026-12-26 19:50:18,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 10 songs (494 MB), failed 0, box connected, rescan app not running (it scans at start), 58 min; ATTENTION: TV not idle (a song is playing or paused): nothing pushed; will retry at the next trigger"

@@ -65,7 +65,7 @@ The TV has its own song browser, driven by the remote:
 | Right | skip to the next song | - |
 | Up / Down | lyrics later / earlier by 0.5 s (saved for that song) | - |
 
-Inside the song browser, Up / Down / OK / hold OK / Back work as described in section 3. A key pressed only to wake the sleeping screen does nothing else.
+Inside the song browser, Up / Down / OK / hold OK / Back work as described in section 3; while the browser is open, Up / Down (and Left / Right) only move around the list: they do not shift the lyrics' timing, seek or skip the song playing behind it. A key pressed only to wake the sleeping screen does nothing else.
 
 ## 6. What you see on the TV
 

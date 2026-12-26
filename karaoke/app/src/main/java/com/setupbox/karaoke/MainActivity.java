@@ -1418,6 +1418,7 @@ public class MainActivity extends Activity implements Server.Host {
         }
         if (k == KeyEvent.KEYCODE_BACK && (cPlaying || cPaused) && !debugSingleFile) return true;      // Back while a song plays opens the song list (on key-up)
         if (k == KeyEvent.KEYCODE_MENU && idleNow()) { showMenu(); return true; }
+        if (browseShown) return super.onKeyDown(k, e);    // song browser open: its keys must not nudge lyrics, seek or skip the song behind it
         if (player == null) return super.onKeyDown(k, e);
         hintUntil = System.currentTimeMillis() + 6000;
         switch (k) {

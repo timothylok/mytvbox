@@ -34,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ledger
 from ledger import log
+from logroll import roll_daily
 from make_karaoke import find_songs
 from copy_videos import q
 
@@ -85,6 +86,7 @@ def attention(msg):
 # ------------------------------------------------------------------ small helpers
 def setup_logging(console):
     os.makedirs(LOGDIR, exist_ok=True)
+    roll_daily(os.path.join(LOGDIR, "daily_sync.log"))        # first run of a new day moves the old log to daily_sync.log.<date>
     lg.setLevel(logging.INFO)
     fh = RotatingFileHandler(os.path.join(LOGDIR, "daily_sync.log"), maxBytes=2_000_000, backupCount=5, encoding="utf-8")
     fh.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
@@ -114,6 +116,7 @@ def sub(cmd, timeout, label):
     try:
         if os.path.exists(SUBLOG) and os.path.getsize(SUBLOG) > 8_000_000:
             os.replace(SUBLOG, SUBLOG + ".old")
+        roll_daily(SUBLOG)                                   # one sub log per day: daily_sync_sub.log.<date>
         with open(SUBLOG, "ab") as fh:
             fh.write(("\n=== %s %s: %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), label, cmd)).encode("utf-8", "replace"))
             fh.flush()
