@@ -1,12 +1,12 @@
 # Google TV box (`Google_TV`) - hardware spec
 
 Queried over adb on 2026-11-20 (`getprop`, `/proc/cpuinfo`, `/proc/meminfo`, `df`, `dumpsys SurfaceFlinger`).
-Address on 2026-12-25: `192.168.3.143:2025` (was .97, .101, .106, .110 earlier) (wireless debugging; IP and port change, find them with `adb mdns services`, name `adb-1e5517831b69e12c`).
+Address since 2026-12-26: **static `192.168.3.185`**, adb `192.168.3.185:2025` (was DHCP: .97, .101, .106, .110, .143). Wi-Fi MAC `88:00:33:77:ff:2a`, serial `1e5517831b69e12c`. Static settings on the box: gateway 192.168.3.1, prefix 24, DNS 8.8.8.8 / 8.8.4.4 (Settings > Network > the Wi-Fi > IP settings > Static). `adb` cannot set a static IP; it was done through the box UI with `input` keys. Trap: the IP/gateway fields are PREFILLED with the examples (192.168.1.128, 192.168.1.1), so typed text lands in front of them - select all (`input keycombination KEYCODE_CTRL_LEFT KEYCODE_A`), delete, then type; the soft keyboard's next key is at (1775,1027), Enter types a letter. If the router's DHCP pool covers .185, also reserve it by MAC. `tools/scripts/boxscan.py` finds the box if it ever moves (wireless debugging; IP and port change, find them with `adb mdns services`, name `adb-1e5517831b69e12c`).
 
 | Item | Value |
 |---|---|
 | Model | Google_TV (manufacturer Google) |
-| Android | 16 (API 36) by `getprop` on 2026-11-20 and again on 2026-12-25; the user said 14 (API 34) on 2026-11-23 and HANDOFF.md still says 14. Unresolved: re-check with `adb shell getprop ro.build.version.sdk` and fix the wrong doc |
+| Android | **Settings shows "Android TV OS 16", but the framework is Android 14 (API 34).** A Rockchip RK3518 `userdebug` dev build (2026-09-19) whose vendor set `ro.build.version.release`=16 and a `…Google_TV:16/…` fingerprint; `ro.build.version.sdk`=34, `ro.board.first_api_level`=34, `release_or_preview_display`=14, every partition says release 14 / sdk 34 with Pixel-5 (redfin) fingerprints, `ro.build.description` "rk3518_box_32-userdebug 14 UTT2.241219.001". Apps see `Build.VERSION.SDK_INT` = 34, so Android 15/16 behaviour changes are NOT exercised on this box (checked 2026-12-26) |
 | SoC | Rockchip **RK3528** (`ro.board.platform=rk3528`) |
 | CPU | 4x ARM **Cortex-A53** (CPU part 0xd03, ARMv7 rev 4), max 1.416 GHz, NEON/VFPv4, AES/SHA/CRC32 |
 | Userland | **32-bit only**: ABIs `armeabi-v7a`, `armeabi` (no arm64) |
@@ -25,4 +25,4 @@ CPU-only inference on slow 32-bit A53 cores, so it is a toy for LLMs.
 - Keep model files on the SD card, not the 3.7 GB internal storage.
 - For real use, run the model on the PC and call it over the LAN. Inference speed was **not measured** on the box.
 
-See also: `HANDOFF.md`, and CLAUDE.md rule 5 (Android 10 and 16 both supported).
+See also: `HANDOFF.md`, and CLAUDE.md rule 5 (API 29 to 36 supported; tested on API 29 and API 34).

@@ -33,8 +33,9 @@ un_tests.py --ui` (see `karaoke/release-tests/README.md`; the box must be idle: 
    anything that blocks that (raw /sdcard paths, bundled songs, unlicensed images, new open endpoints); see the Google Play
    section in `HANDOFF.md`.
 
-5. **All code must work on both Android 10 (API 29) and Android 16 (API 36).** The two test devices are the Android 10 box (192.168.3.79:5555)
-   and the Android 16 `Google_TV` box (wireless debugging, `adb mdns services` for the port). Before a change is called done, build it and check it
+5. **All code must work on Android 10 (API 29) up to Android 16 (API 36; targetSdk is 36).** The two test devices are the Android 10 box (API 29, 192.168.3.79:5555)
+   and the `Google_TV` box (static 192.168.3.185:2025, `adb mdns services` / `tools/scripts/boxscan.py` if it moves). Its Settings say "Android TV OS 16" but it is really
+   Android 14 / API 34 (relabelled build, see `google-tv-box.md`), so API 35/36 behaviour changes cannot be tested on any device: say so when a change touches them. Before a change is called done, build it and check it
    on both (or say which one could not be checked and why). Rules of thumb learned so far: size text from the screen (height or dp-scale), never
    raw-px spans or the density alone; guard APIs by `Build.VERSION.SDK_INT`; never assume a system app exists (the Google TV image has no folder
    chooser, so code must fall back, see `useAppFolder()`); never trust reported storage size (`df -h /data`); scripts and tests must take the

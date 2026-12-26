@@ -52,7 +52,7 @@ KARAOKE = r"D:\ai\Karaoke"
 PKG = "com.superghosttim.karaokeking"
 TARGETS = {
     # addr = last known adb address; mdns = the box's wireless-debugging name (its serial); usb_uuid = the drive that holds the songs
-    "google": {"addr": "192.168.3.143:2025", "mdns": "adb-1e5517831b69e12c", "usb_uuid": "85F8-1509"},   # SD card (the old WDC USB drive A6D0-F59E is failing: do not use)
+    "google": {"addr": "192.168.3.185:2025", "mdns": "adb-1e5517831b69e12c", "usb_uuid": "85F8-1509"},   # SD card (the old WDC USB drive A6D0-F59E is failing: do not use)
     # Android 10 box: internal storage only (~25 GB, shared with the system), so it cannot hold the whole library. "limited": push the newest
     # songs first and leave "reserve_gb" free; whatever does not fit is skipped (counted in last_run.json targets.old.skipped_space).
     "old": {"addr": "192.168.3.79:5555", "mdns": None, "usb_uuid": None, "limited": True, "reserve_gb": 2.5},
@@ -544,6 +544,16 @@ def connect():
         except Exception as e:
             lg.warning("adb connect: %s", e)
         rc, out = adb(["shell", "echo ok"], 20)
+        if (rc != 0 or "ok" not in out) and i == 1 and TARGETS[TARGET].get("mdns"):
+            try:                                             # DHCP moved the box and mDNS is silent: scan the LAN for it
+                import boxscan
+                found = boxscan.find(ADB, TARGETS[TARGET]["mdns"].replace("adb-", ""), int(BOX.split(":")[1]))
+                if found and found != BOX:
+                    lg.info("box found by LAN scan: %s -> %s", BOX, found)
+                    BOX, BOX_HOST = found, found.split(":")[0]
+                    rc, out = adb(["shell", "echo ok"], 20)
+            except Exception as e:
+                lg.warning("LAN scan: %s", e)
         if rc == 0 and "ok" in out:
             try:                                             # remember the address that worked (the fallback of find_box_address)
                 last = {}

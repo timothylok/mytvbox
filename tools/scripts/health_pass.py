@@ -15,7 +15,7 @@ import datetime, json, os, re, shutil, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 LOGS = os.path.join(ROOT, "logs")
 ADB = os.path.join(ROOT, "tools", "sdk", "platform-tools", "adb.exe")
-MDNS, FALLBACK, VOLUME = "adb-1e5517831b69e12c", "192.168.3.143:2025", "85F8-1509"   # same as TARGETS["google"] in daily_sync.py
+MDNS, FALLBACK, VOLUME = "adb-1e5517831b69e12c", "192.168.3.185:2025", "85F8-1509"   # same as TARGETS["google"] in daily_sync.py
 NOWIN = 0x08000000
 problems, notes = [], []
 
@@ -94,7 +94,11 @@ def find_box():
         c, o = run([ADB, "-s", addr, "shell", "echo", "ok"], 15)
         if c == 0 and "ok" in o:
             return addr
-    return None
+    try:                                     # DHCP moved the box and mDNS is silent: scan the LAN for it
+        import boxscan
+        return boxscan.find(ADB, MDNS.replace("adb-", ""), int(FALLBACK.split(":")[1]))
+    except Exception:
+        return None
 
 
 def check_box():

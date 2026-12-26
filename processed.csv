@@ -7465,3 +7465,55 @@
 2026-12-25 19:19:39,years,D:\ai\GetVideo\Cantopop\MC\【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive -> 2026
 2026-12-25 19:19:39,years,D:\ai\GetVideo\Cantopop\MC\【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707 -> 2026
 2026-12-25 19:23:15,lrc,D:\ai\Karaoke\Cantopop\Dear Jane\Dear Jane - 現實太少偶像劇 Reality Over Drama（Official Music Video）.lrc,google TV Karaoke/Cantopop/Dear Jane,ok,manual push while playing (user asked); md5 verified
+2026-12-25 19:46:39,align,D:\ai\GetVideo\Cantopop\Edan\Edan 呂爵安 X Ryan 蔡俊彥《1206》Official Music Video.mp3,D:\ai\Karaoke\Cantopop\Edan\Edan 呂爵安 X Ryan 蔡俊彥《1206》Official Music Video.lrc,ok,"whisper-words method: 83 lines timed, 7 plain; previous in tools/align_out/orig"
+2026-12-25 19:53:58,align,D:\ai\GetVideo\Cantopop\Edan\Edan 呂爵安 《E先生連環不幸事件》.mp3,D:\ai\Karaoke\Cantopop\Edan\Edan 呂爵安 《E先生連環不幸事件》.lrc,ok,"whisper-words method: 42 lines timed, 0 plain; previous in tools/align_out/orig"
+2026-12-25 20:12:00,align,D:\ai\GetVideo\Cantopop\Jer\Jer 柳應廷《狂人日記》Official Music Video.mp3,D:\ai\Karaoke\Cantopop\Jer\Jer 柳應廷《狂人日記》Official Music Video.lrc,ok,"whisper-words method: 38 lines timed, 15 plain; previous in tools/align_out/orig"
+2026-12-25 20:22:33,align,D:\ai\GetVideo\Cantopop\Joey Yung\容祖兒 Joey Yung《陽光普照》(Bright Nights) [Official MV].mp3,D:\ai\Karaoke\Cantopop\Joey Yung\容祖兒 Joey Yung《陽光普照》(Bright Nights) [Official MV].lrc,ok,"whisper-words method: 25 lines timed, 0 plain; previous in tools/align_out/orig"
+2026-12-25 20:28:46,align,D:\ai\GetVideo\Cantopop\Keung To\Keung To 姜濤 《On a SunnyDay》  Official Music Video.mp3,D:\ai\Karaoke\Cantopop\Keung To\Keung To 姜濤 《On a SunnyDay》  Official Music Video.lrc,ok,"whisper-words method: 50 lines timed, 20 plain; previous in tools/align_out/orig"
+2026-12-25 20:51:00,align,"D:\ai\GetVideo\Cantopop\MIRROR\MIRROR 《BRO!》（Alton 王智德, AK 江𤒹生, Frankie 陳瑞輝, Lokman 楊樂文）Official Music Video.mp3","D:\ai\Karaoke\Cantopop\MIRROR\MIRROR 《BRO!》（Alton 王智德, AK 江𤒹生, Frankie 陳瑞輝, Lokman 楊樂文）Official Music Video.lrc",ok,"whisper-words method: 48 lines timed, 2 plain; previous in tools/align_out/orig"
+2026-12-25 21:17:01,sync,192.168.3.79:5555,,skipped,box unreachable
+2026-12-25 21:17:01,sync,,,ok,"run finished: made 0, aligned 0, held 0, pushed 0 songs (0 MB), failed 0, box connected, rescan no, 118 min; old: pushed 0 songs (0 MB), box unreachable, pending 0, skipped for space 0; ATTENTION: TV not idle (cannot ask the box whether the app is running): nothing pushed; will retry at the next trigger"
+2026-12-26 03:00:02,sync,,,ok,run started
+2026-12-26 03:00:51,karaoke,D:\ai\GetVideo\Cantopop\Kelly Chen\陳慧琳 Kelly Chen《罪過》 [Official MV].mp3,D:\ai\Karaoke\Cantopop\Kelly Chen\陳慧琳 Kelly Chen《罪過》 [Official MV].mp3,ok,
+2026-12-26 03:01:15,karaoke,D:\ai\GetVideo\Mandarin\AC\Night by Night.mp3,D:\ai\Karaoke\Mandarin\AC\Night by Night.mp3,ok,
+2026-12-26 03:01:36,karaoke,D:\ai\GetVideo\Mandarin\Arrow Wei\魏嘉瑩 Arrow Wei [ 我們是奇奇與蒂蒂 The Simple Life ] Official Music Video.mp3,D:\ai\Karaoke\Mandarin\Arrow Wei\魏嘉瑩 Arrow Wei [ 我們是奇奇與蒂蒂 The Simple Life ] Official Music Video.mp3,ok,
+2026-12-26 03:02:36,normalize,D:\ai\Karaoke\Mandarin\Cosmos People\CosmosPeople宇宙人 [ 如果我們還在一起  What If We ] Official Music Video.mp3,D:\ai\Karaoke\Mandarin\Cosmos People\CosmosPeople宇宙人 [ 如果我們還在一起  What If We ] Official Music Video.mp3,ok,"-16.0 LUFS -> gain -2.0 dB (target -18.0), done by make_karaoke"
+2026-12-26 03:02:36,karaoke,D:\ai\GetVideo\Mandarin\Cosmos People\CosmosPeople宇宙人 [ 如果我們還在一起  What If We ] Official Music Video.mp3,D:\ai\Karaoke\Mandarin\Cosmos People\CosmosPeople宇宙人 [ 如果我們還在一起  What If We ] Official Music Video.mp3,ok,
+2026-12-26 03:03:10,normalize,D:\ai\Karaoke\Mandarin\Various Artists\中年好聲音4登峯之戰｜尹景順晉級三強 唱出必殺歌《I Will Always Love You》｜尹景順《I Will Always Love You》｜TVB綜藝.mp3,D:\ai\Karaoke\Mandarin\Various Artists\中年好聲音4登峯之戰｜尹景順晉級三強 唱出必殺歌《I Will Always Love You》｜尹景順《I Will Always Love You》｜TVB綜藝.mp3,ok,"-31.3 LUFS -> gain +13.3 dB (target -18.0), done by make_karaoke"
+2026-12-26 03:03:10,karaoke,D:\ai\GetVideo\Mandarin\Various Artists\中年好聲音4登峯之戰｜尹景順晉級三強 唱出必殺歌《I Will Always Love You》｜尹景順《I Will Always Love You》｜TVB綜藝.mp3,D:\ai\Karaoke\Mandarin\Various Artists\中年好聲音4登峯之戰｜尹景順晉級三強 唱出必殺歌《I Will Always Love You》｜尹景順《I Will Always Love You》｜TVB綜藝.mp3,ok,
+2026-12-26 03:03:52,normalize,D:\ai\Karaoke\JPop\BoA\BoA - メリクリ (4K 60FPS Upscaling).mp3,D:\ai\Karaoke\JPop\BoA\BoA - メリクリ (4K 60FPS Upscaling).mp3,ok,"-20.0 LUFS -> gain +2.0 dB (target -18.0), done by make_karaoke"
+2026-12-26 03:03:52,karaoke,D:\ai\GetVideo\JPop\BoA\BoA - メリクリ (4K 60FPS Upscaling).mp3,D:\ai\Karaoke\JPop\BoA\BoA - メリクリ (4K 60FPS Upscaling).mp3,ok,
+2026-12-26 03:04:23,karaoke,D:\ai\GetVideo\JPop\Wham!\Wham! - Last Christmas (Official Video).mp3,D:\ai\Karaoke\JPop\Wham!\Wham! - Last Christmas (Official Video).mp3,ok,
+2026-12-26 03:08:09,align,D:\ai\setupbox\tools\daily_sync\stage\s000.mp3,D:\ai\setupbox\tools\daily_sync\stage\s000.lrc,ok,"46 lines exact, 3 estimated; original in D:\ai\setupbox\tools\daily_sync\stage_orig"
+2026-12-26 03:12:48,align,D:\ai\setupbox\tools\daily_sync\stage\s001.mp3,D:\ai\setupbox\tools\daily_sync\stage\s001.lrc,ok,"0 lines exact, 30 estimated; original in D:\ai\setupbox\tools\daily_sync\stage_orig"
+2026-12-26 03:22:17,align,D:\ai\setupbox\tools\daily_sync\stage\s002.mp3,D:\ai\setupbox\tools\daily_sync\stage\s002.lrc,ok,"36 lines exact, 10 estimated; original in D:\ai\setupbox\tools\daily_sync\stage_orig"
+2026-12-26 03:22:17,align,D:\ai\GetVideo\Mandarin\AC\Night by Night.mp3,D:\ai\Karaoke\Mandarin\AC\Night by Night.lrc,ok,"46 lines exact, 13 estimated (daily_sync; original kept in D:\ai\setupbox\tools\daily_sync\orig\Mandarin\AC)"
+2026-12-26 03:22:17,align,D:\ai\GetVideo\Mandarin\Arrow Wei\魏嘉瑩 Arrow Wei [ 我們是奇奇與蒂蒂 The Simple Life ] Official Music Video.mp3,D:\ai\Karaoke\Mandarin\Arrow Wei\魏嘉瑩 Arrow Wei [ 我們是奇奇與蒂蒂 The Simple Life ] Official Music Video.lrc,ok,"0 lines exact, 48 estimated (daily_sync; original kept in D:\ai\setupbox\tools\daily_sync\orig\Mandarin\Arrow Wei)"
+2026-12-26 03:26:47,align,D:\ai\GetVideo\Mandarin\Arrow Wei\魏嘉瑩 Arrow Wei [ 我們是奇奇與蒂蒂 The Simple Life ] Official Music Video.mp3,D:\ai\Karaoke\Mandarin\Arrow Wei\魏嘉瑩 Arrow Wei [ 我們是奇奇與蒂蒂 The Simple Life ] Official Music Video.lrc,ok,"whisper-words method: 32 lines timed, 7 plain; previous in tools/align_out/orig"
+2026-12-26 03:26:47,align,D:\ai\GetVideo\Mandarin\Cosmos People\CosmosPeople宇宙人 [ 如果我們還在一起  What If We ] Official Music Video.mp3,D:\ai\Karaoke\Mandarin\Cosmos People\CosmosPeople宇宙人 [ 如果我們還在一起  What If We ] Official Music Video.lrc,ok,"36 lines exact, 10 estimated (daily_sync; original kept in D:\ai\setupbox\tools\daily_sync\orig\Mandarin\Cosmos People)"
+2026-12-26 03:32:04,align,D:\ai\setupbox\tools\daily_sync\stage\s000.mp3,D:\ai\setupbox\tools\daily_sync\stage\s000.lrc,ok,"60 lines exact, 7 estimated; original in D:\ai\setupbox\tools\daily_sync\stage_orig"
+2026-12-26 03:32:04,align,D:\ai\GetVideo\JPop\Wham!\Wham! - Last Christmas (Official Video).mp3,D:\ai\Karaoke\JPop\Wham!\Wham! - Last Christmas (Official Video).lrc,ok,"60 lines exact, 16 estimated (daily_sync; original kept in D:\ai\setupbox\tools\daily_sync\orig\JPop\Wham!)"
+2026-12-26 03:34:08,sync,192.168.3.143:2025,,skipped,box unreachable
+2026-12-26 03:36:11,sync,192.168.3.79:5555,,skipped,box unreachable
+2026-12-26 03:36:11,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 0 songs (0 MB), failed 0, box unreachable, rescan no, 36 min; old: pushed 0 songs (0 MB), box unreachable, pending 0, skipped for space 0"
+2026-12-26 05:30:02,sync,,,ok,run started
+2026-12-26 05:32:05,sync,192.168.3.143:2025,,skipped,box unreachable
+2026-12-26 05:34:09,sync,192.168.3.79:5555,,skipped,box unreachable
+2026-12-26 05:34:09,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 0 songs (0 MB), failed 0, box unreachable, rescan no, 40 min; old: pushed 0 songs (0 MB), box unreachable, pending 0, skipped for space 0"
+2026-12-26 07:30:02,sync,,,ok,run started
+2026-12-26 07:32:05,sync,192.168.3.143:2025,,skipped,box unreachable
+2026-12-26 07:34:09,sync,192.168.3.79:5555,,skipped,box unreachable
+2026-12-26 07:34:09,sync,,,ok,"run finished: made 7, aligned 4, held 0, pushed 0 songs (0 MB), failed 0, box unreachable, rescan no, 44 min; old: pushed 0 songs (0 MB), box unreachable, pending 0, skipped for space 0"
+2026-12-26 12:56:42,sync,,,ok,run started
+2026-12-26 12:57:29,crop,D:\ai\GetVideo\Mandarin\Cosmos People\CosmosPeople宇宙人 [ 如果我們還在一起  What If We ] Official Music Video.mp4,,ok,no bars
+2026-12-26 12:57:29,crop,D:\ai\GetVideo\Cantopop\Edan\Edan 呂爵安 FENG ZE 邱鋒澤《一表人才》 Official Music Video.mp4,,ok,no bars
+2026-12-26 12:57:29,crop,D:\ai\GetVideo\Cantopop\Edan\Edan 呂爵安 X Ryan 蔡俊彥《1206》Official Music Video.mp4,,ok,no bars
+2026-12-26 12:57:29,crop,D:\ai\GetVideo\Cantopop\Edan\Edan 呂爵安 《E先生連環不幸事件》.mp4,,ok,no bars
+2026-12-26 12:57:40,crop,D:\ai\GetVideo\Cantopop\Edan\Edan 呂爵安《壞人一個》（It's My Bad）Official Music Video.mp4,,ok,no bars
+2026-12-26 12:57:55,crop,D:\ai\GetVideo\Cantopop\Edan\Edan 呂爵安《左手拖右手》（ Hand in Hand ） Official Music Video.mp4,,ok,no bars
+2026-12-26 12:57:55,crop,D:\ai\GetVideo\Cantopop\Jer\Jer Lau 柳應廷《魔笛》（The Magic Flute）Official Music Video.mp4,,ok,no bars
+2026-12-26 12:58:02,crop,D:\ai\GetVideo\Cantopop\Jer\Jer 柳應廷《狂人日記》Official Music Video.mp4,,ok,no bars
+2026-12-26 12:58:02,crop,D:\ai\GetVideo\Mandarin\AC\Night by Night.mp4,,ok,no bars
+2026-12-26 12:58:14,crop,D:\ai\GetVideo\JPop\Wham!\Wham! - Last Christmas (Official Video).mp4,,ok,no bars
+2026-12-26 12:58:14,crop,D:\ai\GetVideo\Cantopop\Edan\萬幸 (電影《金多寶》片尾曲).mp4,,ok,no bars
+2026-12-26 12:58:15,crop,D:\ai\GetVideo\Mandarin\Arrow Wei\魏嘉瑩 Arrow Wei [ 我們是奇奇與蒂蒂 The Simple Life ] Official Music Video.mp4,,ok,no bars
