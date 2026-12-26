@@ -53,7 +53,7 @@ un_tests.py --ui` (see `karaoke/release-tests/README.md`; the box must be idle: 
 
 ## Working notes
 
-- `adb` is not on PATH: `D:\ai\setupbox\tools\sdk\platform-tools\adb.exe` (box at 192.168.3.79:5555). Git Bash needs `MSYS_NO_PATHCONV=1`.
-- Build from PowerShell: `JAVA_HOME=C:\Program Files\Java\jdk-20`, `ANDROID_HOME=D:\ai\setupbox\tools\sdk`, `tools\gradle-8.11.1\bin\gradle.bat assembleDebug` in `karaoke/`.
+- `adb` is not on PATH: `D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe` (box at 192.168.3.79:5555). Git Bash needs `MSYS_NO_PATHCONV=1`.
+- Build from PowerShell: `JAVA_HOME=C:\Program Files\Java\jdk-20`, `ANDROID_HOME=D:\ai\KaraokeKingApp\tools\sdk`, `tools\gradle-8.11.1\bin\gradle.bat assembleDebug` in `karaoke/`.
 - Song, video and audio files are git-ignored. Do not write Java/regex backslashes through bash heredocs; use the Edit/Write tools.
 - Do not interrupt a song that is playing on the TV (installing the app restarts it): wait for the song to end or ask.

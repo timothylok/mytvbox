@@ -5,7 +5,7 @@ List files on an old song drive that exist NOWHERE else on the PC, and (with --r
 
 A file counts as "on the PC" when:
   mp3 : same relative path under D:\ai\Karaoke or D:\ai\Karaoke_pre_normalize, or the same file name anywhere under D:\ai\GetVideo
-  lrc : same relative path under D:\ai\Karaoke, or the same file name anywhere under D:\ai\GetVideo or D:\ai\setupbox\tools\align_out
+  lrc : same relative path under D:\ai\Karaoke, or the same file name anywhere under D:\ai\GetVideo or D:\ai\KaraokeKingApp\tools\align_out
   mp4 : the same file name anywhere under D:\ai\GetVideo
   anything else (txt, ...): reported, not rescued unless --all
 """
@@ -28,7 +28,7 @@ def main():
     ap.add_argument("--karaoke", default=r"D:\ai\Karaoke")
     ap.add_argument("--pre", default=r"D:\ai\Karaoke_pre_normalize")
     ap.add_argument("--library", default=r"D:\ai\GetVideo")
-    ap.add_argument("--align", default=r"D:\ai\setupbox\tools\align_out")
+    ap.add_argument("--align", default=r"D:\ai\KaraokeKingApp\tools\align_out")
     a = ap.parse_args()
 
     lib_names = index(a.library, (".mp3", ".mp4", ".lrc"))

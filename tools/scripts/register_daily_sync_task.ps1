@@ -1,13 +1,13 @@
 # Re-registers the "Karaoke Daily Sync" task to run whether or not the user is logged on (S4U: no password stored).
-# Needs an ADMINISTRATOR PowerShell. Run:  powershell -ExecutionPolicy Bypass -File D:\ai\setupbox\tools\scripts\register_daily_sync_task.ps1
+# Needs an ADMINISTRATOR PowerShell. Run:  powershell -ExecutionPolicy Bypass -File D:\ai\KaraokeKingApp\tools\scripts\register_daily_sync_task.ps1
 $ErrorActionPreference = 'Stop'
 $name = 'Karaoke Daily Sync'
 $user = "$env:USERDOMAIN\$env:USERNAME"
-$probe = 'D:\ai\setupbox\logs\s4u_probe.txt'
+$probe = 'D:\ai\KaraokeKingApp\logs\s4u_probe.txt'
 
 # 1. probe: does the non-interactive session see ffmpeg, python and the box?
 Remove-Item $probe -ErrorAction SilentlyContinue
-$cmd = '/c (whoami & where ffmpeg & where ffprobe & "C:\Program Files\Python312\python.exe" --version & D:\ai\setupbox\tools\sdk\platform-tools\adb.exe connect 192.168.3.79:5555 & D:\ai\setupbox\tools\sdk\platform-tools\adb.exe -s 192.168.3.79:5555 shell echo adb-ok) > ' + $probe + ' 2>&1'
+$cmd = '/c (whoami & where ffmpeg & where ffprobe & "C:\Program Files\Python312\python.exe" --version & D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe connect 192.168.3.79:5555 & D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe -s 192.168.3.79:5555 shell echo adb-ok) > ' + $probe + ' 2>&1'
 $p = New-ScheduledTaskPrincipal -UserId $user -LogonType S4U -RunLevel Limited
 Register-ScheduledTask -TaskName 'zz_s4u_probe' -Action (New-ScheduledTaskAction -Execute 'cmd.exe' -Argument $cmd) -Principal $p | Out-Null
 Start-ScheduledTask -TaskName 'zz_s4u_probe'

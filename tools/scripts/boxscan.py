@@ -53,7 +53,7 @@ def find(adb, serial="1e5517831b69e12c", port=2025, prefix=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--adb", default=r"D:\ai\setupbox\tools\sdk\platform-tools\adb.exe")
+    ap.add_argument("--adb", default=r"D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe")
     ap.add_argument("--serial", default="1e5517831b69e12c")
     ap.add_argument("--port", type=int, default=2025)
     a = ap.parse_args()

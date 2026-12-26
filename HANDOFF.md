@@ -147,7 +147,7 @@ The app was renamed to **K歌之王** (label, notification channel, idle title) 
 - **`build_usb_library.py`** (commit 2a740c6): MD5 check after each copy, `--limit N`, `--include "a,b"`, `--verify` (hash existing files, delete bad ones so a rerun recopies; with `--dry-run` only reports). Use `--dest "<drive>:\Android\data\com.superghosttim.karaokeking\files\Karaoke" --all`. Copy on the PC for a full fill; the nightly job adds new songs over the network.
 - **Launcher**: the Camera tile is hidden via `/sdcard/Launcher/config.json` `"hidden": ["com.android.camera2"]` (backup `tools\config.pre_hide_camera.json`).
 - **Never uninstall the app while the library is in its app folder** (it deletes the songs; this wiped 144 songs on 2026-11-18). Debug builds are signed with the upload key, so `adb install -r` works both ways.
-- Still open: the rename to `KaraokeKingApp` (script `tools\scripts\rename_root.ps1` written, dry run OK on 2026-12-26 with 6 blockers: the running push, a `find_static_videos.py` job not started by Claude, a PowerToys preview of usermanual.md, and the Claude Code shells; the `-Apply` path is untested), the old Android 10 box (parked), the 6 lyric songs that need correct lyric text (COLLAR Back In The Game, Joey Yung BOOM BOOM BAK, Keung To Dear My Friend, MIRROR 手印, Edan 左手拖右手, MC 牛馬哲學), watching the 6 newly timed songs on the TV (Jer and Keung To On a Sunny Day only partly covered), and the 8 non-Cantopop held groups (wrong version / lyric file does not fit).
+- (Done 2026-12-26, see the DONE section near the end) the rename to `KaraokeKingApp` (script `tools\scripts\rename_root.ps1` written, dry run OK on 2026-12-26 with 6 blockers: the running push, a `find_static_videos.py` job not started by Claude, a PowerToys preview of usermanual.md, and the Claude Code shells; the `-Apply` path is untested), the old Android 10 box (parked), the 6 lyric songs that need correct lyric text (COLLAR Back In The Game, Joey Yung BOOM BOOM BAK, Keung To Dear My Friend, MIRROR 手印, Edan 左手拖右手, MC 牛馬哲學), watching the 6 newly timed songs on the TV (Jer and Keung To On a Sunny Day only partly covered), and the 8 non-Cantopop held groups (wrong version / lyric file does not fit).
 
 ## Session 2026-11-19 - latest state
 
@@ -259,7 +259,7 @@ elease-testspp_folder_device_test.py --device <ip:port>` (non-destructive, 13 c
 
 The app id changed on 2026-11-18, so the old box still runs the OLD app (`com.setupbox.karaoke`) and the nightly `daily_sync.py` cannot read its pairing token (`PKG` already points to the new id) until this is done. Do it when nobody is singing (check `/api/state` first):
 1. Power the box on; `adb connect 192.168.3.79:5555`. Back up its app data first if you want to keep history / queue (`adb shell run-as com.setupbox.karaoke ls files`; a debug build allows `run-as`).
-2. Build: `JAVA_HOME=C:\Program Files\Java\jdk-20`, `ANDROID_HOME=D:\ai\setupbox\tools\sdk`, `tools\gradle-8.7\bin\gradle.bat assembleDebug` in `karaoke/`.
+2. Build: `JAVA_HOME=C:\Program Files\Java\jdk-20`, `ANDROID_HOME=D:\ai\KaraokeKingApp\tools\sdk`, `tools\gradle-8.7\bin\gradle.bat assembleDebug` in `karaoke/`.
 3. `adb uninstall com.setupbox.karaoke` (two copies would fight over port 8080), then `adb install -r karaoke\app\build\outputs\apk\debug\app-debug.apk`.
 4. Repoint the launcher tile: in `/sdcard/Launcher/config.json` change `"com.setupbox.karaoke"` to `"com.superghosttim.karaokeking"` (`adb pull`, edit, `adb push`), then restart the launcher (`am force-stop com.setupbox.launcher`) so the tile reloads.
 5. Start it: `adb shell am start -n com.superghosttim.karaokeking/com.setupbox.karaoke.MainActivity`. It is a NEW app: the first-run screen asks for the folder: press OK, choose Internal storage > Karaoke (the existing songs stay where they are; pick `Karaoke` itself, not the storage root). History, queue, flips and lyric offsets start empty.
@@ -451,7 +451,9 @@ The idle screen no longer prints the address (typing it would not work). Scripts
 `T=$(adb shell run-as com.superghosttim.karaokeking cat shared_prefs/karaoke.xml | grep -oE 'pair">[a-z0-9]+' | cut -d'>' -f2)` then `curl -b karaoke_k=$T http://192.168.3.79:8080/api/state`
 (debug build only; the release-tests do this, `--token` for a release build). TV settings: Menu key (or hold OK) while nothing plays opens a Settings screen; "Reset phone pairing" (two OK presses) makes a new token + QR code, all phones must rescan (done 2026-11-10, release-tested).
 
-## TODO next session: rename the root folder to `KaraokeKingApp` (user request, 2026-12-25)
+## DONE 2026-12-26: root folder renamed to `KaraokeKingApp` (was `setupbox`)
+
+**Status:** folder renamed, paths rewritten in 11 files, the 3 Task Scheduler tasks repointed (elevated), memory copied to `D--ai-KaraokeKingApp` (old `D--ai-setupbox` copy still there: delete once a session in the new folder works). Gotchas hit: an adb server (`adb kill-server`) held the folder; `rename_root.ps1` has a bug (PowerShell variables are case-insensitive: `$new` overwrote `$New` after the first file), so the rest was finished by hand. **Still to verify:** `Start-ScheduledTask -TaskName "Karaoke Health Pass"` + `logs\health_pass.txt`, build + `lintDebug`, commit and push. Historical notes below, kept for reference (old paths in them are intentional).
 
 **Script ready (written + dry-run tested 2026-12-26): `tools\scripts\rename_root.ps1`.** Close Claude Code, open a PowerShell OUTSIDE the folder, run it once without arguments (dry run: lists blockers, the 11 files holding the old path, the 3 tasks and the memory copy), then with `-Apply`. It refuses while a sync/python/bash process uses the folder, renames, rewrites the paths (not HANDOFF.md: do that by hand and tick this TODO), repoints the 3 tasks with `Set-ScheduledTask` (may need an ADMIN shell, it prints the exact command if not), copies the memory to `D--ai-KaraokeKingApp` and py_compiles. The apply part is NOT yet tested for real; check each step's output. The manual checklist below is what the script automates.
 
@@ -477,16 +479,16 @@ Rename `D:\ai\setupbox` -> `D:\ai\KaraokeKingApp`. Do it at the START of a sessi
 - **Android version settled (user checked Settings 2026-12-26):** Settings and `ro.build.version.release` say "Android TV OS 16", but `ro.build.version.sdk` = 34 and every partition says 14 (Rockchip RK3518 userdebug build with a relabelled version, see `google-tv-box.md`). Apps run as API 34. So CLAUDE.md rule 5 was reworded accordingly (done 2026-12-26): the test devices are API 29 and API 34, so there is NO device that tests API 35/36 behaviour (targetSdk 36, foreground-service types, edge-to-edge); say so when calling a change done.
 - **Overnight 2026-12-26:** the 03:00 run made 7 songs, aligned 4, but pushed 0 (the box was powered off, `box unreachable`). A push-only run (`daily_sync.py --no-process --target google`, 12:56, once the box was back on its new IP) spent ~11 min on the crop/static-bar scan of 977 videos (silent in `logs\daily_sync.log`), then **pushed 10 songs (494 MB), 0 failed, pending 0** at 13:09 (the 7 new songs + the 6 re-timed lyric files that were already in the library; md5 checked by the script). Rescan said "app not running (it scans at start)": the new songs show when the app is next opened. Held songs: 51 (32 estimated timing).
 - **Committed 8c6eda0** (static IP, boxscan, Android 14/API 34 docs, 2026-12-26 state). **Uncommitted:** `tools\scripts\rename_root.ps1` (new) and the HANDOFF TODO note about it, plus new `processed.csv` rows from the push run.
-- Still open: the rename to `KaraokeKingApp` (section above), the old Android 10 box (parked), the 6 songs above that need correct lyric text, and the 8 non-Cantopop held groups (wrong version / lyric file does not fit).
+- Still open: the old Android 10 box (parked), the 6 songs above that need correct lyric text, and the 8 non-Cantopop held groups (wrong version / lyric file does not fit).
 
 ## Gotchas learned
 
-- `adb` is not on PATH: use `D:\ai\setupbox\tools\sdk\platform-tools\adb.exe`. In Git Bash, `JAVA_HOME` must be a Windows path (`C:\Program Files\Java\jdk-20`); the build is easiest from PowerShell.
+- `adb` is not on PATH: use `D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe`. In Git Bash, `JAVA_HOME` must be a Windows path (`C:\Program Files\Java\jdk-20`); the build is easiest from PowerShell.
 - ADB from Git Bash: set `MSYS_NO_PATHCONV=1`, and give `adb push/pull` Windows paths (`D:\\...`); `/d/...` paths fail.
 - Do not write Java/regex with backslashes through a bash heredoc or `python - <<EOF` replace: backslashes get collapsed.
   Use the Write / Edit tools for source files.
 - Starting the app: `adb shell am start -n com.superghosttim.karaokeking/com.setupbox.karaoke.MainActivity` (add `--es path /file.mp3` to play one
-  file with no queue). Build: `JAVA_HOME=C:\Program Files\Java\jdk-20 ANDROID_HOME=D:\ai\setupbox\tools\sdk
+  file with no queue). Build: `JAVA_HOME=C:\Program Files\Java\jdk-20 ANDROID_HOME=D:\ai\KaraokeKingApp\tools\sdk
   tools\gradle-8.7\bin\gradle.bat assembleDebug` in `karaoke/`, then `adb install -r`.
 - A lone `.mp4` on the drive (no same-name mp3) shows up as a song of its own with the original vocals. That's why
   `copy_videos.py` only copies videos for songs whose karaoke mp3 already exists.

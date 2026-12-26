@@ -1,7 +1,7 @@
 """Press the remote's Right key (skip) on the box and time how long until the next song is audible."""
 import json, subprocess, time, urllib.request
 
-ADB = r"D:\ai\setupbox\tools\sdk\platform-tools\adb.exe"
+ADB = r"D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe"
 BASE = "http://192.168.3.79:8080"
 
 

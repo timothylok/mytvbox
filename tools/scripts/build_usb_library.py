@@ -63,7 +63,7 @@ def main():
     ap.add_argument("--all", action="store_true", help="every processed song")
     ap.add_argument("--karaoke", default=r"D:\ai\Karaoke")
     ap.add_argument("--library", default=r"D:\ai\GetVideo")
-    ap.add_argument("--state", default=r"D:\ai\setupbox\logs\daily_sync_state.json")
+    ap.add_argument("--state", default=r"D:\ai\KaraokeKingApp\logs\daily_sync_state.json")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, help="copy / verify only this many songs (a test run)")
     ap.add_argument("--include", help="with --limit: comma-separated text; songs whose Language/Artist/Title contains any of them are taken first")
