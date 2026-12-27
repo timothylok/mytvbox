@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.abspath(os.path.join(HERE, ".."))
 DEMUCS_PY = os.path.join(TOOLS, "demucs-venv", "Scripts", "python.exe")
 ALIGN_PY = os.path.join(TOOLS, "align-venv", "Scripts", "python.exe")
+GPU_PY = os.path.join(TOOLS, "align-venv-gpu", "Scripts", "python.exe")     # same packages with CUDA PyTorch
 CH = 0.35        # seconds per character for unmatched edges
 LEAD = 1.0       # a line starts this long before its first sung character
 MIN_SHARE = 0.3  # a line needs this share of its characters heard
@@ -213,7 +214,8 @@ def main():
     ap.add_argument("--words", help="existing whisper words .json (skips Demucs + Whisper)")
     ap.add_argument("--model", default="medium")
     ap.add_argument("--language", default="zh")
-    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"],
+                    help="Demucs + Whisper device; auto = the GPU when align-venv-gpu works, else cpu (a failed GPU step is retried on cpu)")
     ap.add_argument("--min-timed", type=float, default=0.0,
                     help="with --install: only install when at least this share of lines was timed (e.g. 0.7)")
     ap.add_argument("--keep-dir", help="keep vocals.wav and words.json here")
@@ -224,6 +226,15 @@ def main():
         transcribe(a.vocals, a.out, a.model, a.language, a.device)
         return
 
+    if a.device == "auto":
+        a.device = "cpu"
+        if os.path.isfile(GPU_PY):
+            try:
+                a.device = "cuda" if subprocess.run([GPU_PY, "-c", "import torch;print(torch.cuda.is_available())"], capture_output=True,
+                                                    text=True, timeout=120).stdout.strip().endswith("True") else "cpu"
+            except Exception:
+                pass
+    print("device:", a.device, file=sys.stderr)
     lyric_lines = [l for l in open(a.lyrics, encoding="utf-8-sig").read().splitlines() if clean(l)]
     work = a.keep_dir or tempfile.mkdtemp(prefix="wwords_")
     os.makedirs(work, exist_ok=True)
@@ -236,17 +247,23 @@ def main():
                     sys.exit("need --mp3 (or --vocals / --words)")
                 src = os.path.join(work, "song.mp3")             # ASCII path: Demucs fails silently on some names
                 shutil.copy2(a.mp3, src)
-                r = subprocess.run([DEMUCS_PY, "-X", "utf8", "-m", "demucs", "--two-stems=vocals", "-d", a.device,
-                                    "--segment", "7", "-o", work, src], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                   text=True, encoding="utf-8", errors="replace")
+                for dev in ([a.device, "cpu"] if a.device == "cuda" else ["cpu"]):
+                    r = subprocess.run([DEMUCS_PY, "-X", "utf8", "-m", "demucs", "--two-stems=vocals", "-d", dev,
+                                        "--segment", "7", "-o", work, src], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                       text=True, encoding="utf-8", errors="replace")
+                    if os.path.isfile(os.path.join(work, "htdemucs", "song", "vocals.wav")):
+                        break
                 vocals = os.path.join(work, "htdemucs", "song", "vocals.wav")
                 if not os.path.isfile(vocals):
                     sys.exit("demucs failed:\n" + r.stdout[-500:])
             words_json = os.path.join(work, "words.json")
-            r = subprocess.run([ALIGN_PY, "-X", "utf8", os.path.abspath(__file__), "--stage", "transcribe", "--vocals",
-                                vocals, "--out", words_json, "--lyrics", a.lyrics, "--model", a.model,
-                                "--language", a.language, "--device", a.device],
-                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+            for dev in ([a.device, "cpu"] if a.device == "cuda" else ["cpu"]):
+                r = subprocess.run([GPU_PY if dev == "cuda" else ALIGN_PY, "-X", "utf8", os.path.abspath(__file__), "--stage", "transcribe",
+                                    "--vocals", vocals, "--out", words_json, "--lyrics", a.lyrics, "--model", a.model,
+                                    "--language", a.language, "--device", dev],
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+                if os.path.isfile(words_json):
+                    break
             if not os.path.isfile(words_json):
                 sys.exit("whisper failed:\n" + r.stdout[-500:])
         words = json.load(open(words_json, encoding="utf-8"))

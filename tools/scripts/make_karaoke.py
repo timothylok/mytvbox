@@ -4,7 +4,7 @@ For every mp3 in <library>/<Library>/<Artist>/*.mp3 this writes
     <out>/<Language>/<Artist>/<same name>.mp3
 as a stereo file with  LEFT = instrumental (vocals removed)  and  RIGHT = original song,
 which is what the Karaoke app's vocal switch expects. A <name>.lrc sitting next to the source
-mp3 is copied along. Existing outputs are skipped, so the script can be stopped and re-run.
+mp3 is copied along. Songs WITHOUT a .lrc are skipped (they cannot be pushed to the box; --include-no-lrc overrides). Existing outputs are skipped, so the script can be stopped and re-run.
 
 usage:
   make_karaoke.py --dry-run                       # list what would be done
@@ -64,7 +64,7 @@ def main():
     ap.add_argument("--only", help="only artists whose folder name contains this text")
     ap.add_argument("--limit", type=int, help="stop after N songs")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--alphabetical", action="store_true", help="do not put songs that have a .lrc first")
+    ap.add_argument("--include-no-lrc", action="store_true", help="also make songs that have no .lrc (default: skipped, they cannot be pushed)")
     ap.add_argument("--push", action="store_true", help="adb push finished files to the box USB drive")
     ap.add_argument("--target", type=float, default=-18.0, help="loudness target (LUFS) of the instrumental channel")
     ap.add_argument("--tolerance", type=float, default=1.5, help="no re-encode when already within this many dB of the target")
@@ -76,11 +76,14 @@ def main():
     renamed = mapped()      # sources already made under another (long) name: never redo them
     todo = [(l, ar, p) for l, ar, p in songs
             if p.lower() not in renamed and not os.path.exists(os.path.join(a.out, l, ar, os.path.basename(p)))]
-    if not a.alphabetical:
-        # Songs with a lyric file go first: only those can be aligned and pushed to the box (CLAUDE.md rule 2), so a
-        # time-limited nightly run should not spend the GPU on songs that will sit unused. sorted() is stable, so the
-        # order inside each group stays language / artist / title.
-        todo = sorted(todo, key=lambda t: not os.path.exists(os.path.splitext(t[2])[0] + ".lrc"))
+    if not a.include_no_lrc:
+        # Only songs that have a lyric file can be aligned and pushed to the box (CLAUDE.md rule 2), so Demucs (hours of GPU
+        # time) is not spent on songs without one: they are made the night after their .lrc arrives (fetch_lyrics.py
+        # downloads them or lists the missing ones in actions.csv).
+        no_lrc = [t for t in todo if not os.path.exists(os.path.splitext(t[2])[0] + ".lrc")]
+        todo = [t for t in todo if t not in no_lrc]
+        if no_lrc:
+            print(f"{len(no_lrc)} songs skipped: no .lrc yet (--include-no-lrc makes them anyway)")
     if a.limit:
         todo = todo[:a.limit]
     print(f"{len(songs)} songs found, {len(todo)} to process (output: {a.out})")

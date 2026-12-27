@@ -496,3 +496,10 @@ The root folder was renamed and everything verified the same day: the 3 Task Sch
   `copy_videos.py` only copies videos for songs whose karaoke mp3 already exists.
 - `*.part` files are ignored by the app; the scripts write to `.part` and rename when complete.
 - The user asks for commits explicitly ("commit and push"); don't commit unasked.
+
+## 2026-12-27 (late) - lyrics download + GPU alignment
+- `tools/scripts/fetch_lyrics.py` downloads synced .lrc from LRCLIB into GetVideo (title only is sent); misses go to `actions.csv` (272 songs: the user supplies .lrc). Daily sync runs it first (`--no-fetch` skips).
+- `make_karaoke.py` skips songs with no .lrc (`--include-no-lrc` overrides).
+- Alignment uses the GPU via `tools/align-venv-gpu` (`--device auto|cpu|cuda`, retries on cpu). One song 36 s vs 239 s on cpu.
+- First GPU run 11:28-16:38: 248 songs aligned, 27 held (many downloaded .lrc did not fit the audio: whisper-words exit 3/4), 114 left for the next nights, TV push started 16:38.
+- Not yet reviewed: quality of the 355 downloaded .lrc; 小酒窩 timing not confirmed by the user.

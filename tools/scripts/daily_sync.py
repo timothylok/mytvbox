@@ -340,8 +340,16 @@ def hold(s, st, reason, mp3=""):
 
 # ------------------------------------------------------------------ phase A: make, normalize, align
 def phase_a(songs, st, a, deadline):
-    pending = [s for s in songs if not os.path.isfile(s.kmp3)]
-    lg.info("A: %d songs without a karaoke mp3", len(pending))
+    all_pending = [s for s in songs if not os.path.isfile(s.kmp3)]
+    pending = [s for s in all_pending if os.path.isfile(s.src_lrc)]      # make_karaoke skips songs with no .lrc
+    lg.info("A: %d songs without a karaoke mp3 (%d of them wait for a .lrc, see actions.csv)", len(pending), len(all_pending) - len(pending))
+    if not a.dry_run and not a.no_fetch:                                 # download lyrics for songs that have none (LRCLIB)
+        fetch = [sys.executable, "-X", "utf8", os.path.join(HERE, "fetch_lyrics.py"), "--max-seconds", "900"]
+        if a.only:
+            fetch += ["--only", a.only]
+        sub(fetch, 1200, "fetch_lyrics")
+        all_pending = [s for s in songs if not os.path.isfile(s.kmp3)]
+        pending = [s for s in all_pending if os.path.isfile(s.src_lrc)]
     if pending and not a.dry_run:
         cmd = [sys.executable, os.path.join(HERE, "make_karaoke.py")]
         if a.only:
@@ -1065,6 +1073,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only")
     ap.add_argument("--target", choices=sorted(TARGETS), default=None, help="push to this one box only (google = Google_TV, old = Android 10); default: both, google first")
+    ap.add_argument("--no-fetch", action="store_true", help="do not download missing lyrics (fetch_lyrics.py) first")
     ap.add_argument("--no-process", action="store_true")
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--max-hours", type=float, default=5.0, help="stop starting new Demucs/alignment work after this long")
