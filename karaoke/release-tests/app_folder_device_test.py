@@ -110,7 +110,8 @@ def main():
 
     # the folder the app really reads (internal /storage/emulated/0/... or an SD card / USB volume /storage/<serial>/...): never a hard-coded path
     folder = st.get("songFolder") or ""
-    if "/Android/data/%s/files/" % PKG not in folder + "/":
+    shared = re.match(r"^/storage/(emulated/0|[0-9A-F]{4}-[0-9A-F]{4})/Karaoke$", folder) is not None   # sideload build: <volume>/Karaoke
+    if not shared and "/Android/data/%s/files/" % PKG not in folder + "/":
         print("SKIP  the app reads %r, not its own folder under Android/data/%s/files (a SAF folder was chosen); nothing to test here" % (folder, PKG))
         return 0
     check("3. the app made its own Karaoke folder (%s)" % folder, "No such file" not in box.sh("ls -d '%s'" % folder))
@@ -195,7 +196,14 @@ def main():
 
         original = sf()
         check("12. the app reports its song folder", bool(original), original)
-        if original:
+        if shared:                                     # the shared folder is not a choice: the settings must not offer the chooser
+            key("KEYCODE_MENU", 2)
+            key("KEYCODE_DPAD_DOWN")
+            key("KEYCODE_DPAD_CENTER", 3)
+            check("13. Settings has no Song location chooser for the shared folder", top() == "main" and sf() == original, (top(), sf()))
+            if state(base, token, wait=5).get("menu"):
+                key("KEYCODE_BACK")
+        elif original:
             key("KEYCODE_MENU", 2)
             check("12b. the TV settings open", state(base, token, wait=5).get("menu") is True)
             key("KEYCODE_DPAD_DOWN")

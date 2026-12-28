@@ -108,6 +108,7 @@ public class MainActivity extends Activity implements Server.Host {
     private TextView setupText;
     private android.widget.Button setupButton;
     private File appFolder;                  // set when the app's own folder is used because the device has no folder chooser
+    private boolean sharedInUse;             // appFolder is <card>/Karaoke (sideload build with all files access)
     private boolean pickerMissing;          // the last pickFolder() found no chooser app on this device
     private volatile boolean setupShown;    // read by the web server thread
     private FrameLayout menuView;            // TV settings: reset phone pairing (Menu key / hold OK while nothing plays)
@@ -613,9 +614,9 @@ public class MainActivity extends Activity implements Server.Host {
         resetArmed = false;
         menuText.setText("Settings\n\nReset phone pairing makes a new QR code. Phones that scanned the old code stop working until they scan the new one.");
         menuReset.setText("Reset phone pairing");
-        boolean loc = appFolder != null;
-        menuLocation.setVisibility(loc ? android.view.View.VISIBLE : android.view.View.GONE);
-        if (loc) menuText.setText(menuText.getText() + "\n\nSong folder: " + appFolder.getPath());
+        menuLocation.setVisibility(appFolder != null && !sharedInUse ? android.view.View.VISIBLE : android.view.View.GONE);   // the shared folder is not a choice
+        if (appFolder != null) menuText.setText(menuText.getText() + "\n\nSong folder: " + appFolder.getPath()
+                + (sharedInUse ? "\n(kept if the app is uninstalled)" : ""));
         menuShown = true;
         menuView.setVisibility(android.view.View.VISIBLE);
         menuReset.requestFocus();
@@ -715,6 +716,14 @@ public class MainActivity extends Activity implements Server.Host {
             if (f.isDirectory() && AppFolders.isAllowed(appRoots(), f)) dir = f;
             else android.util.Log.w("Karaoke", "saved song location is gone or not allowed: " + savedPath);
         }
+        // Sideload build with "all files access" granted: <card>/Karaoke wins, because an uninstall leaves it alone. Other builds
+        // never have the permission, so isExternalStorageManager() is false there.
+        if (android.os.Build.VERSION.SDK_INT >= 30 && android.os.Environment.isExternalStorageManager()) {
+            File shared = SharedFolder.choose(prefs.getString("shared_path", null), getExternalFilesDirs(null));
+            sharedInUse = shared != null;
+            if (shared != null) { dir = shared; prefs.edit().putString("shared_path", shared.getAbsolutePath()).apply(); }
+            else prefs.edit().remove("shared_path").apply();
+        }
         if (!dir.isDirectory() && !dir.mkdirs()) android.util.Log.w("Karaoke", "cannot create " + dir);
         prefs.edit().putBoolean("appfolder", true).apply();
         appFolder = dir;
@@ -811,6 +820,15 @@ public class MainActivity extends Activity implements Server.Host {
     }
 
     /** Re-reads the Karaoke folder off the main thread; starts playing if songs are waiting. */
+    /** The sideload build (it declares "all files access") without that access, e.g. right after a reinstall. */
+    private boolean lacksSharedAccess() {
+        if (android.os.Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager()) return false;
+        try {
+            String[] asked = getPackageManager().getPackageInfo(getPackageName(), android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions;
+            return asked != null && java.util.Arrays.asList(asked).contains(android.Manifest.permission.MANAGE_EXTERNAL_STORAGE);
+        } catch (Exception e) { return false; }
+    }
+
     private void rescan() {
         if (scanning) return;          // a scan can take a while; never pile them up
         final Storage st = storage;
@@ -827,6 +845,8 @@ public class MainActivity extends Activity implements Server.Host {
                         crops = cropsText == null ? new java.util.HashMap<String, int[]>() : Crops.parse(cropsText);
                         lib = l;
                         libraryNote = !l.songs.isEmpty() ? ""
+                                : lacksSharedAccess() ? "No access to the song folder on the card. Your songs are safe. From the PC run: "
+                                        + "adb shell appops set --uid " + getPackageName() + " MANAGE_EXTERNAL_STORAGE allow, then open the app again."
                                 : appFolder != null ? "No songs yet. This device has no folder chooser: copy your songs (language folders such as Cantopop) to " + appFolder.getPath()
                                 : "No songs found in the chosen folder. Choose the folder that holds the language folders (for example Cantopop).";
                         l.save(priv("index.json"));

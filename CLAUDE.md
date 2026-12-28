@@ -58,7 +58,8 @@ Read `HANDOFF.md` first (state, outstanding tasks, gotchas; the newest state is 
 - Build from PowerShell: `JAVA_HOME=C:\Program Files\Java\jdk-20`, `ANDROID_HOME=D:\ai\KaraokeKingApp\tools\sdk`, then in `karaoke/`: `D:\ai\KaraokeKingApp\tools\gradle-8.11.1\bin\gradle.bat assembleDebug` (or `lintDebug`).
 - Song, video and audio files are git-ignored. Do not write Java/regex backslashes through bash heredocs; use the Edit/Write tools.
 - Do not interrupt a song that is playing on the TV (installing the app restarts it): wait for the song to end or ask.
-- Never uninstall the app while the library is in its own folder (Google TV): Android deletes the songs with it. Update with `adb install -r`.
+- Google TV: the library is `<SD card>/Karaoke`, read with "all files access", so it survives an uninstall. Install there with `assembleSideload` (never `assembleDebug`: it cannot read that folder; `adb install -r app/build/outputs/apk/sideload/app-sideload.apk`). The permission lives only in `karaoke/app/src/sideload`, never in `src/main` (Google Play).
+- Never uninstall an app whose library is in its own folder (`Android/data/<app>`): Android deletes the songs with it. Update with `adb install -r`.
 
 ## Quality standard (from the user, 2026-12-29)
 

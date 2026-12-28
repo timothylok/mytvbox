@@ -518,3 +518,10 @@ The root folder was renamed and everything verified the same day: the 3 Task Sch
 - `health_pass.py`: held songs and the nightly time limit are no longer PROBLEMS. `daily_sync.py` now alerts when the Whisper-words step crashes (exit other than 3/4).
 - To check on the TV: BTS 'Yet to Come - Burning Up (Fire)' has lyrics from Marianas Trench (probably wrong, not touched); G.E.M. 多远都要在一起 and Coldplay Hymn For The Weekend got new lyrics, not yet watched.
 - CLAUDE.md: added the user's quality standard (section 7: review agent only for risky changes). Nothing committed. The `daily_sync.py` edit has not had a real run.
+
+## 2026-12-29 (morning) - library moved outside the app folder
+- Google TV library is now `/storage/85F8-1509/Karaoke` (1889 files, 679 songs, renamed in place): an uninstall of the app keeps it. The app is the new `sideload` build (`assembleSideload`, permission only in `karaoke/app/src/sideload`), access granted with `appops set --uid <pkg> MANAGE_EXTERNAL_STORAGE allow`. Installing a debug/release build there shows an empty library (songs are safe).
+- Verified on the box: 679 songs, a song plays with video and lyrics, history kept. Tested with a `.sdtest` copy: files survive uninstall, regrant works. Not tested: Android 10, Clear data, an uninstall of the real app.
+- `daily_sync.py` pushes to the new folder, never creates it, and regrants access. `mv` of the folder took about 4 minutes (Android media index). `app_folder_device_test.py` accepts the shared folder and passed 16/16 on the Google TV on 2026-12-29.
+- App data backup from before the move: `tools/daily_sync/app_data_backup/`. Undo: stop the app, `mv /storage/85F8-1509/Karaoke` back to `Android/data/com.superghosttim.karaokeking/files/Karaoke`.
+- `Karaoke Sync Retry` and `Karaoke Health Pass` cannot be disabled without admin rights (Access denied); `Karaoke Daily Sync` can.

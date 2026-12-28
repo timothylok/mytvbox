@@ -1,10 +1,10 @@
 """Daily GetVideo -> karaoke -> TV box sync (run by Task Scheduler at 03:00 through daily_sync_hidden.vbs).
 
 TARGETS (--target; without it the run does both, "google" then "old").
-"google" = the Google_TV box: songs live on the SD card (volume 85F8-1509; the old USB drive A6D0-F59E is retired) in the app's own folder
-/storage/85F8-1509/Android/data/<app id>/files/Karaoke. The box's wireless-debugging port can change after a reboot, so it is looked up
+"google" = the Google_TV box: songs live on the SD card (volume 85F8-1509; the old USB drive A6D0-F59E is retired) in
+/storage/85F8-1509/Karaoke (outside the app's folders; needs the sideload build of the app). The box's wireless-debugging port can change after a reboot, so it is looked up
 by its mDNS name (`adb mdns services`) every run, with the last good address and a LAN scan as fallbacks. Card not mounted = nothing is pushed
-(the box's own storage is only ~3.8 GB). The app must have that folder selected (TV Settings > Song location), otherwise the run reports it.
+(the box's own storage is only ~3.8 GB). The run reports it when the app reads another folder.
 "old" = the Android 10 box (192.168.3.79:5555, internal /sdcard/Karaoke; unreachable = skipped).
 
 Same logic as the manual process (CLAUDE.md rule 2), one song at a time, every step logged to processed.csv:
@@ -54,7 +54,7 @@ KARAOKE = r"D:\ai\Karaoke"
 PKG = "com.superghosttim.karaokeking"
 TARGETS = {
     # addr = last known adb address; mdns = the box's wireless-debugging name (its serial); usb_uuid = the drive that holds the songs
-    "google": {"addr": "192.168.3.185:2025", "mdns": "adb-1e5517831b69e12c", "usb_uuid": "85F8-1509"},   # SD card (the old WDC USB drive A6D0-F59E is failing: do not use)
+    "google": {"addr": "192.168.3.185:2025", "mdns": "adb-1e5517831b69e12c", "usb_uuid": "85F8-1509", "shared": True},   # SD card (the old WDC USB drive A6D0-F59E is failing: do not use)
     # Android 10 box: internal storage only (~25 GB, shared with the system), so it cannot hold the whole library. "limited": push the newest
     # songs first and leave "reserve_gb" free; whatever does not fit is skipped (counted in last_run.json targets.old.skipped_space).
     "old": {"addr": "192.168.3.79:5555", "mdns": None, "usb_uuid": None, "limited": True, "reserve_gb": 2.5},
@@ -66,7 +66,7 @@ BOX = TARGETS["google"]["addr"]
 BOX_HOST = BOX.split(":")[0]
 USB_UUID = TARGETS["google"]["usb_uuid"]
 BOX_VOL = "/storage/" + USB_UUID                     # the volume that holds the songs (df is asked about it)
-BOX_ROOT = "%s/Android/data/%s/files/Karaoke" % (BOX_VOL, PKG)
+BOX_ROOT = BOX_VOL + "/Karaoke"             # outside the app's folders, so an uninstall keeps it
 LANGCODE = {"Cantopop": "zh", "Mandarin": "zh", "JPop": "ja", "KPop": "ko", "English": "en", "Other": "zh"}   # Whisper language per library
 META = ("crops.txt", "titles.txt", "years.txt", "static_videos.txt")
 NOWIN = 0x08000000                                  # CREATE_NO_WINDOW: children never open a console
@@ -504,7 +504,7 @@ def use_target(name):
     TARGET, BOX, BOX_HOST, USB_UUID = name, t["addr"], t["addr"].split(":")[0], t["usb_uuid"]
     if USB_UUID:
         BOX_VOL = "/storage/" + USB_UUID
-        BOX_ROOT = "%s/Android/data/%s/files/Karaoke" % (BOX_VOL, PKG)
+        BOX_ROOT = BOX_VOL + "/Karaoke" if t.get("shared") else "%s/Android/data/%s/files/Karaoke" % (BOX_VOL, PKG)
     else:
         BOX_VOL, BOX_ROOT = "/sdcard", "/sdcard/Karaoke"
 
@@ -540,7 +540,15 @@ def ensure_root(create=True):
         rc, out = adb(["shell", "[ -d /storage/%s ] && echo yes || echo no" % USB_UUID], 20)
         if rc != 0 or "yes" not in out:
             return False
-    if create:
+    if TARGETS[TARGET].get("shared"):
+        # The library is <card>/Karaoke, read through "all files access" that a reinstall loses: grant it again. Never create the folder:
+        # a missing one means the library was moved, and an empty new one would make the run copy everything again.
+        if create:
+            rc, out = adb(["shell", "appops get %s MANAGE_EXTERNAL_STORAGE" % PKG], 20)
+            if rc == 0 and "allow" not in out:
+                adb(["shell", "appops set --uid %s MANAGE_EXTERNAL_STORAGE allow" % PKG], 20)
+                attention("the app had lost its access to %s: granted again" % BOX_ROOT)
+    elif create:
         adb(["shell", "mkdir -p " + q(BOX_ROOT)], 30)
     rc, out = adb(["shell", "[ -d %s ] && echo yes || echo no" % q(BOX_ROOT)], 20)
     return rc == 0 and "yes" in out
@@ -1013,7 +1021,7 @@ def rescan():
             try:
                 sf = api("/api/state", tok).get("songFolder")
                 if sf != BOX_ROOT:
-                    attention("the app reads %r, not %s: choose it in TV Settings > Song location, or the pushed songs will not show" % (sf, BOX_ROOT))
+                    attention("the app reads %r, not %s: the pushed songs will not show (is the sideload build installed and the card in?)" % (sf, BOX_ROOT))
             except Exception as e:
                 lg.warning("could not check the app's song folder: %s", e)
         before = api("/api/state", tok).get("songCount")

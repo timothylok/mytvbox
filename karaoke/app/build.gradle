@@ -29,6 +29,13 @@ android {
             // an uninstall, which would delete the song library kept in the app's own folder on the USB drive.
             if (keyFile.exists()) signingConfig signingConfigs.release
         }
+        // For our own boxes only, never for Play: adds "all files access" (src/sideload) so the song library can live in <card>/Karaoke,
+        // which an uninstall does not delete. -PsdTest installs it beside the normal app for trying out.
+        sideload {
+            initWith debug
+            matchingFallbacks = ['debug']
+            if (project.hasProperty('sdTest')) applicationIdSuffix '.sdtest'
+        }
         release {
             if (keyFile.exists()) signingConfig signingConfigs.release
             minifyEnabled true

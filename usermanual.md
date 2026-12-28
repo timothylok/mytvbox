@@ -24,6 +24,15 @@ If the folder is only moved or deleted, the app does not show the chooser: it sh
 
 When the app data is cleared or the app is reinstalled, the phone pairing (section 2) is also reset: every phone has to scan the QR code once more.
 
+### Keeping songs when the app is uninstalled (our own boxes)
+
+The Google TV box runs the **sideload** build of the app. It keeps the songs in a plain folder, `Karaoke` at the top of the SD card, which uninstalling the app or clearing its data does **not** delete.
+
+- TV **Settings** shows the song folder with "(kept if the app is uninstalled)". There is no **Song location** button, because this folder is not a choice.
+- After a reinstall the app needs "all files access" again. Until then the TV says "No access to the song folder on the card. Your songs are safe." The nightly sync on the PC grants it again, or run `adb shell appops set --uid com.superghosttim.karaokeking MANAGE_EXTERNAL_STORAGE allow` and reopen the app.
+- Install updates with the sideload build (`assembleSideload`). A normal or Play build cannot read this folder.
+- The notes in section 1 about songs in the app's own folder apply to the other builds only.
+
 ## 2. Connect a phone (scan once)
 
 The TV shows a QR code. Scan it with the phone's **camera** (no app needed). The phone opens the song page and is paired: it will not ask again, even after the TV restarts.
