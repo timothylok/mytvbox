@@ -101,6 +101,14 @@ Karaoke/
 The `.mp3` is stereo: **left = instrumental, right = original song** (made with the Demucs tool). The app's own data (queue, history, settings) is kept inside the app, not in this folder.
 The settings files are read when the app rescans; use **Rescan** on the phone page after changing them.
 
+### Adding songs and lyrics
+
+New songs reach the TV through the nightly sync on the PC (03:00). A song is only copied once it has lyrics that have been timed to the singing:
+
+- The sync tries to download timed lyrics by song title from the free LRCLIB service. A result is used only if the singer matches. Where the two singer names are written in different scripts and cannot be compared, the lyrics must at least be in the writing expected for that folder, so a wrong song can still slip through: report lyrics that do not match.
+- Songs it cannot find are listed in `actions.csv` in the project folder. Put a matching `<song file name>.lrc` next to the mp3 in GetVideo. The file needs timed lines (`[mm:ss.xx]text`); a text-only file is held back.
+- A song whose lyrics do not fit the recording (another cut or version) is held back until the `.lrc` is replaced.
+
 ## 9. If something looks wrong
 
 - **Phone shows "Scan the QR code on the TV"**: scan the code again (the pairing was reset).

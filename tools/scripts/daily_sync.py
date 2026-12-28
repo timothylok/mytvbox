@@ -1,10 +1,11 @@
 """Daily GetVideo -> karaoke -> TV box sync (run by Task Scheduler at 03:00 through daily_sync_hidden.vbs).
 
-TARGET (--target, default "google"): the Google_TV box. Its songs live on the SD CARD (volume 85F8-1509; the old USB drive A6D0-F59E is failing and retired) in the app's own folder
-/storage/A6D0-F59E/Android/data/<app id>/files/Karaoke. The box's wireless-debugging port changes after a reboot, so it is looked up
-by its mDNS name (`adb mdns services`) every run, with the last good address as a fallback. No USB drive mounted = nothing is pushed
-(the box's own storage is only ~3.8 GB). The app must have that folder selected (TV Settings > Song location), otherwise the run reports
-it. "--target old" = the Android 10 box (192.168.3.79:5555, internal /sdcard/Karaoke).
+TARGETS (--target; without it the run does both, "google" then "old").
+"google" = the Google_TV box: songs live on the SD card (volume 85F8-1509; the old USB drive A6D0-F59E is retired) in the app's own folder
+/storage/85F8-1509/Android/data/<app id>/files/Karaoke. The box's wireless-debugging port can change after a reboot, so it is looked up
+by its mDNS name (`adb mdns services`) every run, with the last good address and a LAN scan as fallbacks. Card not mounted = nothing is pushed
+(the box's own storage is only ~3.8 GB). The app must have that folder selected (TV Settings > Song location), otherwise the run reports it.
+"old" = the Android 10 box (192.168.3.79:5555, internal /sdcard/Karaoke; unreachable = skipped).
 
 Same logic as the manual process (CLAUDE.md rule 2), one song at a time, every step logged to processed.csv:
   A  make_karaoke.py   Demucs L/R mp3 + loudness normalize for sources that have no karaoke mp3 yet
@@ -432,6 +433,8 @@ def whisper_words_fallback(s, st):
                  3600, "whisper-words " + s.key)
         if rc != 0:
             lg.info("whisper-words gave no usable result for %s (exit %s)", s.key, rc)
+            if rc not in (3, 4):                   # 3/4 = its quality gates; anything else is a breakdown (the health pass must see it)
+                attention("the Whisper-words step broke (exit %s) on %s: see logs/daily_sync_sub.log" % (rc, s.key))
             return False
         if os.path.isfile(s.src_lrc):
             shutil.copy2(s.k_lrc, s.src_lrc)

@@ -21,6 +21,8 @@ ADB = os.path.join(ROOT, "tools", "sdk", "platform-tools", "adb.exe")
 MDNS, FALLBACK, VOLUME = "adb-1e5517831b69e12c", "192.168.3.185:2025", "85F8-1509"   # same as TARGETS["google"] in daily_sync.py
 NOWIN = 0x08000000
 problems, notes = [], []
+# attention lines the pipeline produces by design: reported as notes, they do not make the report "PROBLEMS"
+ROUTINE = re.compile(r"(\[\w+\] )?(HELD |processing time limit reached)")
 
 
 def run(cmd, timeout=40):
@@ -50,7 +52,11 @@ def check_sync():
     if d.get("failed"):
         problems.append(f"daily sync: {d['failed']} failed step(s)")
     for a in d.get("attention", []):
-        problems.append("daily sync ATTENTION: " + a)
+        if ROUTINE.match(a):
+            if not a.lstrip().startswith(("HELD ", "[google] HELD ", "[old] HELD ")):
+                notes.append("daily sync: " + a)      # held songs are only counted below
+        else:
+            problems.append("daily sync ATTENTION: " + a)
     if d.get("pending"):
         problems.append(f"{d['pending']} song(s) still waiting to be pushed after {d.get('retries', 0)} retry run(s) (TV busy/off?)")
     try:

@@ -1,6 +1,6 @@
 # Handoff - TV box karaoke project (as of 2026-11-10, end of session)
 
-> **Newest state is at the bottom: read `## State 2026-12-26` first** (the Google TV at 192.168.3.185:2025 is the main box; the Android 10 box at .79 is parked; project root is `D:\ai\KaraokeKingApp`). The first sections below are from 2026-11-10 and describe the old box; later sections and `Outstanding tasks` carry the corrections.
+> **Newest state is at the bottom: read `## State 2026-12-26` and then the `## 2026-12-27` and `## 2026-12-29` sections** (the Google TV at 192.168.3.185:2025 is the main box; the Android 10 box at .79 is parked; project root is `D:\ai\KaraokeKingApp`). The first sections below are from 2026-11-10 and describe the old box; later sections and `Outstanding tasks` carry the corrections.
 
 Repo: https://github.com/timothylok/mytvbox (single branch `main`; everything is committed and pushed. The old
 `overnight` branch was merged and deleted on 2026-11-10).
@@ -503,3 +503,18 @@ The root folder was renamed and everything verified the same day: the 3 Task Sch
 - Alignment uses the GPU via `tools/align-venv-gpu` (`--device auto|cpu|cuda`, retries on cpu). One song 36 s vs 239 s on cpu.
 - First GPU run 11:28-16:38: 248 songs aligned, 27 held (many downloaded .lrc did not fit the audio: whisper-words exit 3/4), 114 left for the next nights, TV push started 16:38.
 - Not yet reviewed: quality of the 355 downloaded .lrc; 小酒窩 timing not confirmed by the user.
+
+## 2026-12-27 (evening) - library state and hand-added songs
+- The first GPU run pushed 222 songs (Google TV library 388 -> 609). Later single-song pushes: Beyond 未曾後悔 and Jay Chou 七月的極光 (611).
+- Nightly order: `fetch_lyrics.py` -> `make_karaoke.py` (only songs with a .lrc) -> alignment (GPU) -> push when the TV is idle. No full scheduled run of this order has been checked yet: read `logs\daily_sync.log` on 2026-12-28.
+- `daily_sync.py --list-held` shows the held songs (the 2026-12-27 run added 27; many downloaded .lrc do not fit the audio).
+- **Adding a song whose lyrics the user pastes** (used twice): a plain .lrc is HELD ("fewer than 3 timed lines"), so write it next to the mp3 in GetVideo with evenly spaced placeholder `[mm:ss.xx]` line tags, then `daily_sync.py --no-fetch --only "<name>" --target google` (about 2 min plus any wait for an idle TV). The aligner overwrites that .lrc with the result, so keep the pasted text separately for any re-run. Lines it cannot time keep the placeholder time: try `align_whisper_words.py --lyrics <plain text>` and take only those lines.
+- Hand-added songs to check on the TV: 未曾後悔 lines 1-2 are estimates (line 1 at 0:22.7; vocal energy starts at 0:06); 七月的極光 line 1 still has the placeholder 0:10.
+- Possible improvement (not done): let `daily_sync.py` accept plain lyric files.
+
+## 2026-12-29 - wrong downloaded lyrics, actions.csv, health report
+- `fetch_lyrics.py` searched LRCLIB by title only and accepted other artists' songs. Now the artist must match (whole words); only names in different scripts fall back to a script check, so check odd lyrics. Wrong files were moved (not deleted) to `tools/daily_sync/wrong_lyrics/` and re-fetched.
+- `--only` used to drop every other artist's row from `actions.csv` (fixed; list rebuilt from processed.csv + disk). Extra columns typed in Excel no longer crash it (they had stopped the 2026-12-29 03:00 list update).
+- `health_pass.py`: held songs and the nightly time limit are no longer PROBLEMS. `daily_sync.py` now alerts when the Whisper-words step crashes (exit other than 3/4).
+- To check on the TV: BTS 'Yet to Come - Burning Up (Fire)' has lyrics from Marianas Trench (probably wrong, not touched); G.E.M. 多远都要在一起 and Coldplay Hymn For The Weekend got new lyrics, not yet watched.
+- CLAUDE.md: added the user's quality standard (section 7: review agent only for risky changes). Nothing committed. The `daily_sync.py` edit has not had a real run.

@@ -29,7 +29,7 @@ def main():
         open(marker, "w").close()
         msg = ("You changed app/launcher source (" + os.path.basename(path) + "). If this changes anything the USER sees or does "
                "(remote keys, screens, menus, settings, storage/USB behaviour, phone page, launcher), update usermanual.md in the same piece of work "
-               "(project rule 6 in CLAUDE.md). Skip it only for purely internal changes, and say so.")
+               "(project rule 7 in CLAUDE.md). Skip it only for purely internal changes, and say so.")
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": msg}}))
     except Exception:
         return
