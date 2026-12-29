@@ -1,4 +1,8 @@
 plugins { id 'com.android.application' }
+// server addresses are set only in the project's .env (git-ignored); missing file or key = empty
+def env = new Properties()
+def envFile = rootProject.file('../.env')
+if (envFile.isFile()) envFile.withReader('UTF-8') { env.load(it) }
 android {
     namespace 'com.setupbox.launcher'
     compileSdk 34
@@ -8,7 +12,9 @@ android {
         targetSdk 29
         versionCode 1
         versionName '1.0'
+        buildConfigField 'String', 'JELLYFIN_URL', '"' + env.getProperty('JELLYFIN_URL', '').trim().replaceAll(/^["']|["']$/, '') + '"'
     }
+    buildFeatures { buildConfig true }
     buildTypes { release { minifyEnabled false } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
 }

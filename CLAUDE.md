@@ -34,8 +34,8 @@ Read `HANDOFF.md` first (state, outstanding tasks, gotchas; the newest state is 
    anything that blocks that (raw /sdcard paths, bundled songs, unlicensed images, new open endpoints); see the Google Play
    section in `HANDOFF.md`.
 
-5. **All code must work on Android 10 (API 29) up to Android 16 (API 36).** The karaoke app has targetSdk 36, the launcher 29. The two test devices are the Android 10 box (API 29, 192.168.3.79:5555; currently unreachable, its check is parked by the user)
-   and the main box, `Google_TV` (static 192.168.3.185:2025, `adb mdns services` / `tools/scripts/boxscan.py` if it moves). Its Settings say "Android TV OS 16" but it is really
+5. **All code must work on Android 10 (API 29) up to Android 16 (API 36).** The karaoke app has targetSdk 36, the launcher 29. The two test devices are the Android 10 box (API 29, `OLD_BOX_ADDR`; currently unreachable, its check is parked by the user)
+   and the main box, `Google_TV` (`GOOGLE_BOX_ADDR`; `adb mdns services` / `tools/scripts/boxscan.py` if it moves). Its Settings say "Android TV OS 16" but it is really
    Android 14 / API 34 (relabelled build, see `google-tv-box.md`), so API 35/36 behaviour changes cannot be tested on any device: say so when a change touches them. Before a change is called done, build it and check it
    on both (or say which one could not be checked and why). Rules of thumb learned so far: size text from the screen (height or dp-scale), never
    raw-px spans or the density alone; guard APIs by `Build.VERSION.SDK_INT`; never assume a system app exists (the Google TV image has no folder
@@ -54,7 +54,8 @@ Read `HANDOFF.md` first (state, outstanding tasks, gotchas; the newest state is 
 
 ## Working notes
 
-- `adb` is not on PATH: `D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe` (main box: `-s 192.168.3.185:2025`). Git Bash needs `MSYS_NO_PATHCONV=1`.
+- Box and server addresses are set **only in `.env`** (git-ignored; template `.env.example`): `GOOGLE_BOX_ADDR`, `OLD_BOX_ADDR`, `JELLYFIN_URL`. Scripts read them through `tools/scripts/envfile.py`; do not write addresses into code or current docs.
+- `adb` is not on PATH: `D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe` (main box: `-s <GOOGLE_BOX_ADDR>`). Git Bash needs `MSYS_NO_PATHCONV=1`.
 - Build from PowerShell: `JAVA_HOME=C:\Program Files\Java\jdk-20`, `ANDROID_HOME=D:\ai\KaraokeKingApp\tools\sdk`, then in `karaoke/`: `D:\ai\KaraokeKingApp\tools\gradle-8.11.1\bin\gradle.bat assembleDebug` (or `lintDebug`).
 - Song, video and audio files are git-ignored. Do not write Java/regex backslashes through bash heredocs; use the Edit/Write tools.
 - Do not interrupt a song that is playing on the TV (installing the app restarts it): wait for the song to end or ask.

@@ -3,7 +3,7 @@ r"""Karaoke system health pass (read-only): run daily by the Windows task "Karao
 Checks (never pushes, installs or changes anything; only talks to the box with `adb ... df`):
   1. the 03:00 sync ("Karaoke Daily Sync"): ran today, finished, exit code, failed/held, ATTENTION lines, rescan result
   2. Task Scheduler: last result and next run of both tasks
-  3. the Google TV: reachable by adb (mDNS name, last good address, fallback) and free space on the library volume
+  3. the Google TV: reachable by adb (mDNS name, address in .env, LAN scan) and free space on the library volume
   4. the lyric batch log (logs/whisper_words_batch.log): installed / NOT installed counts, if it exists
   5. PC disk space (D:) and uncommitted git work
 
@@ -13,12 +13,14 @@ Exit code 0 = OK, 1 = problems.   usage: python health_pass.py [--no-box]
 import datetime, json, os, re, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import envfile
 from logroll import roll_daily
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 LOGS = os.path.join(ROOT, "logs")
 ADB = os.path.join(ROOT, "tools", "sdk", "platform-tools", "adb.exe")
-MDNS, FALLBACK, VOLUME = "adb-1e5517831b69e12c", "192.168.3.185:2025", "85F8-1509"   # same as TARGETS["google"] in daily_sync.py
+MDNS, VOLUME = "adb-1e5517831b69e12c", "85F8-1509"   # same as TARGETS["google"] in daily_sync.py
+FALLBACK = envfile.get("GOOGLE_BOX_ADDR")          # the address is set only in .env
 NOWIN = 0x08000000
 problems, notes = [], []
 # attention lines the pipeline produces by design: reported as notes, they do not make the report "PROBLEMS"
@@ -92,11 +94,6 @@ def find_box():
     c, o = run([ADB, "mdns", "services"], 20)
     m = re.search(re.escape(MDNS) + r"\S*\s+\S+\s+(\d+\.\d+\.\d+\.\d+:\d+)", o) if c == 0 else None
     cands = [m.group(1)] if m else []
-    try:
-        saved = json.load(open(os.path.join(LOGS, "box_address.json"), encoding="utf-8"))
-        cands.append(saved.get("google") or saved.get("addr", ""))
-    except Exception:
-        pass
     cands.append(FALLBACK)
     for addr in [x for x in cands if x]:
         run([ADB, "connect", addr], 15)
@@ -105,7 +102,7 @@ def find_box():
             return addr
     try:                                     # DHCP moved the box and mDNS is silent: scan the LAN for it
         import boxscan
-        return boxscan.find(ADB, MDNS.replace("adb-", ""), int(FALLBACK.split(":")[1]))
+        return boxscan.find(ADB, MDNS.replace("adb-", ""), int(FALLBACK.partition(":")[2] or boxscan.PORT))
     except Exception:
         return None
 

@@ -74,7 +74,7 @@ final class Config {
             d.put("pinned", new JSONArray(new String[]{
                     "org.jellyfin.androidtv", "org.videolan.vlc", "com.google.android.youtube.tv",
                     "com.android.tv.settings"}));
-            d.put("jellyfin_url", "http://192.168.3.95:8096");
+            d.put("jellyfin_url", BuildConfig.JELLYFIN_URL);     // from .env at build time
             d.put("screensaver_minutes", 5);
             d.put("photos_dir", "/sdcard/Pictures/Screensaver");
             d.put("bing_market", "en-NZ");

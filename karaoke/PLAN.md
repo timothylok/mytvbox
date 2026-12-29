@@ -1,4 +1,4 @@
-# Karaoke app (TV box 192.168.3.79) - design and status
+# Karaoke app (first built on the Android 10 box, `OLD_BOX_ADDR` in `.env`) - design and status
 
 Status 2026-11-10: steps 1-6 built and tested on the box; step 7 (two-phone test) waits for a human. See `../HANDOFF.md`
 for running jobs and outstanding tasks.

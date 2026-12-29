@@ -14,6 +14,7 @@ import argparse, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import envfile
 from ledger import log
 ADB = os.path.join(HERE, "..", "sdk", "platform-tools", "adb.exe")
 
@@ -26,12 +27,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--library", default=r"D:\ai\GetVideo")
     ap.add_argument("--karaoke", default=r"D:\ai\Karaoke")
-    ap.add_argument("--box", default="192.168.3.79:5555")
+    ap.add_argument("--box", default=envfile.get("OLD_BOX_ADDR"), help="ip:port (default: OLD_BOX_ADDR in .env)")
     ap.add_argument("--box-root", default="/storage/A6D0-F59E/Karaoke")
     ap.add_argument("--only", help="only artists whose folder name contains this text")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    if not a.box:
+        ap.error("no box address: pass --box or set OLD_BOX_ADDR in .env")
 
     # still-picture videos (find_static_videos.py) are not worth copying: the app plays those songs audio-only
     static = set()

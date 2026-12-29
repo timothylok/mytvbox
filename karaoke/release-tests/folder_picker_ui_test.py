@@ -17,9 +17,12 @@ recalibrate ALLOW_ACCESS / ALLOW_DIALOG for another device).
 The app's own files (history, queue, flips, offsets) are saved before the test and put back afterwards (--no-preserve to skip).
 Needs: a debuggable build installed (run-as), the box reachable over adb, the Karaoke folder at /sdcard/Karaoke with songs.
 
-usage:  python folder_picker_ui_test.py [--adb PATH] [--device 192.168.3.79:5555] [--min-songs 1] [--no-preserve]
+usage:  python folder_picker_ui_test.py [--adb PATH] [--device ip:port, default OLD_BOX_ADDR in .env] [--min-songs 1] [--no-preserve]
 """
 import argparse, json, os, re, subprocess, sys, tempfile, time, urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "scripts"))
+import envfile
 
 PKG = "com.superghosttim.karaokeking"
 ACT = PKG + "/com.setupbox.karaoke.MainActivity"      # the class keeps its source package; only the app id changed
@@ -132,11 +135,13 @@ def state(base, wait=0, until=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--adb", default=DEFAULT_ADB)
-    ap.add_argument("--device", default="192.168.3.79:5555")
+    ap.add_argument("--device", default=envfile.get("OLD_BOX_ADDR"))
     ap.add_argument("--min-songs", type=int, default=1)
     ap.add_argument("--no-preserve", action="store_true")
     ap.add_argument("--token", default="", help="pairing token (needed for a release build, where run-as is not available)")
     a = ap.parse_args()
+    if not a.device:                  # never run without an explicit box: this test clears app data
+        ap.error("no box address: pass --device or set OLD_BOX_ADDR in .env")
     global TOKEN
     box = Box(a.adb, a.device)
     base = "http://" + a.device.split(":")[0] + ":8080"

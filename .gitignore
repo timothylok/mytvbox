@@ -33,3 +33,6 @@ keystore.properties
 *.jks
 *.keystore
 *.aab
+
+# box and server addresses (see .env.example)
+.env

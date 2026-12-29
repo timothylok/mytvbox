@@ -8,14 +8,16 @@ usage: python boxscan.py [--adb PATH] [--serial 1e5517831b69e12c] [--port 2025]
 """
 import argparse, concurrent.futures, socket, subprocess, sys
 
+PORT = 2025
+
 NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 def local_prefix():
-    """'192.168.3.' for a PC at 192.168.3.95 (the interface that reaches the LAN), or None."""
+    """The first three parts of this PC's address on the default-route interface, with the final dot, or None."""
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
-        s.connect(("192.168.3.1", 9))           # no packet is sent; picks the interface towards the router
+        s.connect(("192.0.2.1", 9))             # no packet is sent; picks the default-route interface, whatever the LAN is
         ip = s.getsockname()[0]
         return ip.rsplit(".", 1)[0] + "."
     except OSError:
@@ -32,7 +34,7 @@ def _open(ip, port):
         return None
 
 
-def find(adb, serial="1e5517831b69e12c", port=2025, prefix=None):
+def find(adb, serial="1e5517831b69e12c", port=PORT, prefix=None):
     prefix = prefix or local_prefix()
     if not prefix:
         return None
@@ -55,7 +57,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--adb", default=r"D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe")
     ap.add_argument("--serial", default="1e5517831b69e12c")
-    ap.add_argument("--port", type=int, default=2025)
+    ap.add_argument("--port", type=int, default=PORT)
     a = ap.parse_args()
     r = find(a.adb, a.serial, a.port)
     print(r or "not found")

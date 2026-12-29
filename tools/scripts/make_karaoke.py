@@ -18,6 +18,7 @@ import argparse, os, shutil, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import envfile
 from ledger import log, mapped
 from normalize_karaoke import measure, apply_gain
 DEFAULT_PY = os.path.join(HERE, "..", "demucs-venv", "Scripts", "python.exe")
@@ -68,9 +69,11 @@ def main():
     ap.add_argument("--push", action="store_true", help="adb push finished files to the box USB drive")
     ap.add_argument("--target", type=float, default=-18.0, help="loudness target (LUFS) of the instrumental channel")
     ap.add_argument("--tolerance", type=float, default=1.5, help="no re-encode when already within this many dB of the target")
-    ap.add_argument("--box", default="192.168.3.79:5555")
+    ap.add_argument("--box", default=envfile.get("OLD_BOX_ADDR"), help="ip:port (default: OLD_BOX_ADDR in .env)")
     ap.add_argument("--box-root", default="/storage/A6D0-F59E/Karaoke")
     a = ap.parse_args()
+    if a.push and not a.box:
+        ap.error("no box address: pass --box or set OLD_BOX_ADDR in .env")
 
     songs = find_songs(a.library, a.only)
     renamed = mapped()      # sources already made under another (long) name: never redo them

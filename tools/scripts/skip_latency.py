@@ -1,8 +1,11 @@
 """Press the remote's Right key (skip) on the box and time how long until the next song is audible."""
-import json, subprocess, time, urllib.request
+import argparse, json, os, subprocess, sys, time, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import envfile
 
 ADB = r"D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe"
-BASE = "http://192.168.3.79:8080"
+DEVICE = BASE = ""          # set in main() from --device / .env
 
 
 def state():
@@ -26,7 +29,7 @@ def wait_playing(min_pos, timeout=30):
 def skip_and_time():
     before = state()["current"]["id"]
     t0 = time.time()
-    subprocess.run([ADB, "-s", "192.168.3.79:5555", "shell", "input", "keyevent", "KEYCODE_DPAD_RIGHT"], capture_output=True)
+    subprocess.run([ADB, "-s", DEVICE, "shell", "input", "keyevent", "KEYCODE_DPAD_RIGHT"], capture_output=True)
     t_key = time.time() - t0
     new_current = None
     while time.time() - t0 < 40:
@@ -41,6 +44,13 @@ def skip_and_time():
 
 
 def main():
+    global DEVICE, BASE
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--device", default=envfile.get("OLD_BOX_ADDR"), help="ip:port (default: OLD_BOX_ADDR in .env)")
+    DEVICE = ap.parse_args().device
+    if not DEVICE:
+        ap.error("no box address: pass --device or set OLD_BOX_ADDR in .env")
+    BASE = "http://%s:8080" % DEVICE.split(":")[0]
     d = json.load(urllib.request.urlopen(BASE + "/api/library?lang=Cantopop&limit=300"))
     video = [s for s in d["songs"] if s["video"]]
     audio = [s for s in d["songs"] if not s["video"]]

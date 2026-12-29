@@ -23,4 +23,7 @@ python karaoke\release-tests\run_tests.py --ui     # + device test (clears the a
 Not automatable here: choosing a USB drive in the picker (needs a USB drive plugged in) - the rule is unit-tested instead;
 different Android versions / TV models (needs the emulator or another device - see the Google Play section of HANDOFF.md).
 
+Box addresses come from the project's `.env` (git-ignored, template `.env.example`): `folder_picker_ui_test.py` defaults to
+`OLD_BOX_ADDR` and refuses to run without an address; the other device tests take `--device ip:port`.
+
 Add new release tests to this folder and list them in the table.

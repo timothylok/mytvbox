@@ -5,9 +5,18 @@ $name = 'Karaoke Daily Sync'
 $user = "$env:USERDOMAIN\$env:USERNAME"
 $probe = 'D:\ai\KaraokeKingApp\logs\s4u_probe.txt'
 
+# the box address is set only in .env
+$envFile = 'D:\ai\KaraokeKingApp\.env'
+$box = ''
+if (Test-Path $envFile) {
+    $m = Select-String -Path $envFile -Pattern '^\s*GOOGLE_BOX_ADDR\s*=\s*["'']?([^"''\s]+)' | Select-Object -First 1
+    if ($m) { $box = $m.Matches[0].Groups[1].Value }
+}
+if ($box -notmatch '^[0-9.]+:\d+$') { Write-Host 'Set GOOGLE_BOX_ADDR=ip:port in .env first. The task was NOT changed.' -ForegroundColor Red; exit 1 }
+
 # 1. probe: does the non-interactive session see ffmpeg, python and the box?
 Remove-Item $probe -ErrorAction SilentlyContinue
-$cmd = '/c (whoami & where ffmpeg & where ffprobe & "C:\Program Files\Python312\python.exe" --version & D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe connect 192.168.3.79:5555 & D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe -s 192.168.3.79:5555 shell echo adb-ok) > ' + $probe + ' 2>&1'
+$cmd = '/c (whoami & where ffmpeg & where ffprobe & "C:\Program Files\Python312\python.exe" --version & D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe connect ' + $box + ' & D:\ai\KaraokeKingApp\tools\sdk\platform-tools\adb.exe -s ' + $box + ' shell echo adb-ok) > ' + $probe + ' 2>&1'
 $p = New-ScheduledTaskPrincipal -UserId $user -LogonType S4U -RunLevel Limited
 Register-ScheduledTask -TaskName 'zz_s4u_probe' -Action (New-ScheduledTaskAction -Execute 'cmd.exe' -Argument $cmd) -Principal $p | Out-Null
 Start-ScheduledTask -TaskName 'zz_s4u_probe'

@@ -3,9 +3,9 @@
 TARGETS (--target; without it the run does both, "google" then "old").
 "google" = the Google_TV box: songs live on the SD card (volume 85F8-1509; the old USB drive A6D0-F59E is retired) in
 /storage/85F8-1509/Karaoke (outside the app's folders; needs the sideload build of the app). The box's wireless-debugging port can change after a reboot, so it is looked up
-by its mDNS name (`adb mdns services`) every run, with the last good address and a LAN scan as fallbacks. Card not mounted = nothing is pushed
+by its mDNS name (`adb mdns services`) every run, with GOOGLE_BOX_ADDR from .env and a LAN scan as fallbacks. Card not mounted = nothing is pushed
 (the box's own storage is only ~3.8 GB). The run reports it when the app reads another folder.
-"old" = the Android 10 box (192.168.3.79:5555, internal /sdcard/Karaoke; unreachable = skipped).
+"old" = the Android 10 box (OLD_BOX_ADDR in .env, internal /sdcard/Karaoke; not set or unreachable = skipped).
 
 Same logic as the manual process (CLAUDE.md rule 2), one song at a time, every step logged to processed.csv:
   A  make_karaoke.py   Demucs L/R mp3 + loudness normalize for sources that have no karaoke mp3 yet
@@ -33,6 +33,7 @@ from logging.handlers import RotatingFileHandler
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import envfile
 import ledger
 from ledger import log
 from logroll import roll_daily
@@ -54,13 +55,12 @@ KARAOKE = r"D:\ai\Karaoke"
 PKG = "com.superghosttim.karaokeking"
 TARGETS = {
     # addr = last known adb address; mdns = the box's wireless-debugging name (its serial); usb_uuid = the drive that holds the songs
-    "google": {"addr": "192.168.3.185:2025", "mdns": "adb-1e5517831b69e12c", "usb_uuid": "85F8-1509", "shared": True},   # SD card (the old WDC USB drive A6D0-F59E is failing: do not use)
+    "google": {"addr": envfile.get("GOOGLE_BOX_ADDR"), "mdns": "adb-1e5517831b69e12c", "usb_uuid": "85F8-1509", "shared": True},   # SD card (the old WDC USB drive A6D0-F59E is failing: do not use)
     # Android 10 box: internal storage only (~25 GB, shared with the system), so it cannot hold the whole library. "limited": push the newest
     # songs first and leave "reserve_gb" free; whatever does not fit is skipped (counted in last_run.json targets.old.skipped_space).
-    "old": {"addr": "192.168.3.79:5555", "mdns": None, "usb_uuid": None, "limited": True, "reserve_gb": 2.5},
+    "old": {"addr": envfile.get("OLD_BOX_ADDR"), "mdns": None, "usb_uuid": None, "limited": True, "reserve_gb": 2.5},
 }
 DEFAULT_TARGETS = "google,old"          # push order; phase A (Demucs / alignment) runs once for all of them
-ADDR_FILE = os.path.join(LOGDIR, "box_address.json")
 TARGET = "google"
 BOX = TARGETS["google"]["addr"]
 BOX_HOST = BOX.split(":")[0]
@@ -510,7 +510,7 @@ def use_target(name):
 
 
 def find_box_address():
-    """The wireless-debugging port changes after a reboot: look the box up by its mDNS name, else use the last good / configured address."""
+    """The wireless-debugging port changes after a reboot: look the box up by its mDNS name, else use the address in .env ("" when not set)."""
     name = TARGETS[TARGET].get("mdns")
     if not name:
         return BOX
@@ -524,14 +524,7 @@ def find_box_address():
                 return parts[2]
     except Exception as e:
         lg.warning("adb mdns services: %s", e)
-    try:
-        with open(ADDR_FILE, encoding="utf-8") as fh:
-            last = json.load(fh).get(TARGET)
-            if last:
-                return last
-    except (OSError, ValueError):
-        pass
-    return BOX
+    return TARGETS[TARGET]["addr"]
 
 
 def ensure_root(create=True):
@@ -560,16 +553,21 @@ def connect():
     if addr != BOX:
         lg.info("box address %s -> %s", BOX, addr)
         BOX, BOX_HOST = addr, addr.split(":")[0]
+    if not BOX and not TARGETS[TARGET].get("mdns"):
+        lg.warning("no address for this box: set it in .env (see .env.example)")
+        return False
     for i in range(3):
-        try:
-            subprocess.run([ADB, "connect", BOX], capture_output=True, timeout=25, creationflags=NOWIN)
-        except Exception as e:
-            lg.warning("adb connect: %s", e)
-        rc, out = adb(["shell", "echo ok"], 20)
+        rc, out = 1, "no address: not found by mDNS and not set in .env"
+        if BOX:                                              # never call adb with an empty serial: it may pick another device
+            try:
+                subprocess.run([ADB, "connect", BOX], capture_output=True, timeout=25, creationflags=NOWIN)
+            except Exception as e:
+                lg.warning("adb connect: %s", e)
+            rc, out = adb(["shell", "echo ok"], 20)
         if (rc != 0 or "ok" not in out) and i == 1 and TARGETS[TARGET].get("mdns"):
             try:                                             # DHCP moved the box and mDNS is silent: scan the LAN for it
                 import boxscan
-                found = boxscan.find(ADB, TARGETS[TARGET]["mdns"].replace("adb-", ""), int(BOX.split(":")[1]))
+                found = boxscan.find(ADB, TARGETS[TARGET]["mdns"].replace("adb-", ""), int(BOX.partition(":")[2] or boxscan.PORT))
                 if found and found != BOX:
                     lg.info("box found by LAN scan: %s -> %s", BOX, found)
                     BOX, BOX_HOST = found, found.split(":")[0]
@@ -577,16 +575,8 @@ def connect():
             except Exception as e:
                 lg.warning("LAN scan: %s", e)
         if rc == 0 and "ok" in out:
-            try:                                             # remember the address that worked (the fallback of find_box_address)
-                last = {}
-                if os.path.isfile(ADDR_FILE):
-                    last = json.load(open(ADDR_FILE, encoding="utf-8"))
-                if last.get(TARGET) != BOX:
-                    last[TARGET] = BOX
-                    with open(ADDR_FILE, "w", encoding="utf-8") as fh:
-                        json.dump(last, fh)
-            except (OSError, ValueError):
-                pass
+            if BOX != TARGETS[TARGET]["addr"]:               # .env is the fallback when mDNS is silent: keep it right
+                attention("the %s box is at %s, but .env says %s: update .env" % (TARGET, BOX, TARGETS[TARGET]["addr"] or "nothing"))
             return True
         lg.warning("box not reachable (try %d): %s", i + 1, out.strip()[:100])
         time.sleep(20)
