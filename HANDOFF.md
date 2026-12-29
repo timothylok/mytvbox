@@ -1,6 +1,6 @@
 # Handoff - TV box karaoke project (as of 2026-11-10, end of session)
 
-> **Newest state is at the bottom: read `## State 2026-12-26` and then the `## 2026-12-27` and `## 2026-12-29` sections** (the Google TV (`GOOGLE_BOX_ADDR` in `.env`) is the main box; the Android 10 box at .79 is parked; project root is `D:\ai\KaraokeKingApp`). The first sections below are from 2026-11-10 and describe the old box; later sections and `Outstanding tasks` carry the corrections.
+> **Newest state is at the bottom: read `## State 2026-12-26` and then the `## 2026-12-27`, `## 2026-12-29` and `## 2026-12-30` sections** (the Google TV (`GOOGLE_BOX_ADDR` in `.env`) is the main box; the Android 10 box at .79 is parked; project root is `D:\ai\KaraokeKingApp`). The first sections below are from 2026-11-10 and describe the old box; later sections and `Outstanding tasks` carry the corrections.
 
 Repo: https://github.com/timothylok/mytvbox (single branch `main`; everything is committed and pushed. The old
 `overnight` branch was merged and deleted on 2026-11-10).
@@ -534,3 +534,10 @@ The root folder was renamed and everything verified the same day: the 3 Task Sch
 - Tested 2026-12-29: scripts compile and `--help`, sync dry run and health-pass box lookup on the new network, pure release tests, karaoke `lintDebug`, launcher `assembleDebug`; the launcher was installed on the Google TV and starts without a crash. Launcher `lintDebug` fails on two older errors (MissingLeanbackLauncher, targetSdk 29).
 - Not tested: a real 03:00 run, `register_daily_sync_task.ps1`, the folder picker test, the Android 10 box.
 - The box's `/sdcard/Launcher/config.json` now has the `JELLYFIN_URL` from `.env` (saved values win over the built-in default: edit it again if the address changes). The launcher still shows "Jellyfin offline" because Jellyfin was not running on the PC (2026-12-29).
+
+## 2026-12-30 - first run on the new network
+- **03:00 run (06:01 finish):** made 4 karaoke mp3s, aligned 14, held 4 (held total 123), **pushed 0; 10 songs are waiting.** The box was connected at 03:34, but from 04:04 to 05:59 every check said `TV not idle: cannot ask the box whether the app is running`, so nothing was pushed and no rescan ran. The log of that run does not record the adb error, so the cause is not confirmed (a dropped adb connection is the likely one).
+- **Uncommitted change in `tools/scripts/daily_sync.py`** (file time 06:46; not made in the 2026-12-29 session): logs a failed `adb connect`, reconnects once when the app check fails, and checks idle just before the rescan. Dry runs at 06:46 and 06:50 connected to the box. A dry run does not push, so the fix is not proven; review and test it before committing.
+- `actions.csv` and `processed.csv` have the night's rows, uncommitted.
+- The Android 10 box was unreachable (parked).
+- **Next:** check that the 10 pending songs get pushed (next retry or 03:00 run); start Jellyfin on the PC and reopen the launcher.
