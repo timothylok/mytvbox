@@ -541,3 +541,9 @@ The root folder was renamed and everything verified the same day: the 3 Task Sch
 - `actions.csv` and `processed.csv` have the night's rows, uncommitted.
 - The Android 10 box was unreachable (parked).
 - **Next:** check that the 10 pending songs get pushed (next retry or 03:00 run); start Jellyfin on the PC and reopen the launcher.
+
+## 2026-12-30: nightly push missed, then fixed
+- The 03:00 run waited 2 hours on "cannot ask the box whether the app is running" and pushed nothing (likely a dropped adb connection; the old code did not log the error).
+- `daily_sync.py`: `app_running()` now looks the box address up again and reconnects once when the check fails; `adb connect` failures are logged; `rescan()` checks idle right before the POST.
+- Tested: release tests, simulated failures, a real `adb disconnect` + reconnect, Google TV dry run. The 07:30 retry pushed the 10 waiting songs (679 -> 689 on the TV), but the reconnect path did not trigger in that run.
+- Jellyfin was uninstalled from the PC on 2026-12-29, so the launcher's Jellyfin entry stays offline.

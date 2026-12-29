@@ -11293,3 +11293,226 @@
 2026-12-30 05:30:02,sync,,,skipped,another run is active
 2026-12-30 06:01:27,sync,192.168.3.79:5555,,skipped,box unreachable
 2026-12-30 06:01:27,sync,,,ok,"run finished: made 4, aligned 14, held 4, pushed 0 songs (0 MB), failed 0, box connected, rescan no, 181 min; old: pushed 0 songs (0 MB), box unreachable, pending 0, skipped for space 0; ATTENTION: HELD Mandarin/Wang Heye/【纯享版】容祖儿王赫野《嚣张》声线完美交织！唱出心底最卑微的爱人心事 #天赐的声音5 EP10 20240628: estimated timing: only 0 of 55 lines timed exactly and the Whisper-words method could not time it | HELD KPop/BTS/BTS (방탄소년단) 'MIC Drop (Steve Aoki Remix)' Official MV: estimated timing: only 0 of 43 lines timed exactly and the Whisper-words method could not time it | HELD English/Coldplay/Coldplay - Hymn For The Weekend (Official Video): estimated timing: only 25 of 53 lines timed exactly and the Whisper-words method could not time it | HELD English/Mark Ronson/Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars: estimated timing: only 38 of 114 lines timed exactly and the Whisper-words method could not time it | TV not idle (cannot ask the box whether the app is running): nothing pushed; will retry at the next trigger"
+2026-12-30 07:30:01,sync,,,ok,run started
+2026-12-30 07:30:37,crop,D:\ai\GetVideo\Videos\Other\3-Year-Old Angelica Recreates Katy Perry's 'Roar' Music Video!.mp4,,ok,no bars
+2026-12-30 07:30:37,crop,D:\ai\GetVideo\Videos\Other\50 Cent - In Da Club (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:54:1920:972 in 1920x1080
+2026-12-30 07:30:37,crop,D:\ai\GetVideo\Videos\Other\Adele - Hello (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:30:40,crop,D:\ai\GetVideo\Videos\Other\Adele - Rolling in the Deep (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:30:59,crop,D:\ai\GetVideo\Videos\Other\Adele - Someone Like You (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,106:162:1710:756 in 1920x1080
+2026-12-30 07:30:59,crop,D:\ai\GetVideo\Videos\Other\Alan Walker - Faded.mp4,D:\ai\Karaoke\crops.txt,ok,0:132:1920:816 in 1920x1080
+2026-12-30 07:31:04,crop,D:\ai\GetVideo\Videos\Other\Ariana Grande ft. Nicki Minaj - Side To Side (Official Video) ft. Nicki Minaj.mp4,D:\ai\Karaoke\crops.txt,ok,0:138:1920:804 in 1920x1080
+2026-12-30 07:31:11,crop,D:\ai\GetVideo\Videos\Other\Avicii - Wake Me Up (Radio Edit).mp4,D:\ai\Karaoke\crops.txt,ok,420:0:1080:1080 in 1920x1080
+2026-12-30 07:31:20,crop,D:\ai\GetVideo\Videos\Other\Ayumu Imazu - 結び [Lyric Video].mp4,,ok,no bars
+2026-12-30 07:31:25,crop,D:\ai\GetVideo\Videos\Other\BE：FIRST ⧸ 夢中 -Recording Video- (フジテレビ木曜劇場『波うららかに、めおと日和』主題歌).mp4,D:\ai\Karaoke\crops.txt,ok,126:80:1666:922 in 1920x1080
+2026-12-30 07:31:37,crop,D:\ai\GetVideo\Videos\Other\Bruno Mars - Just The Way You Are (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:31:37,crop,D:\ai\GetVideo\Videos\Other\Bruno Mars - That's What I Like (lyrics).mp4,,ok,no bars
+2026-12-30 07:31:53,crop,D:\ai\GetVideo\Videos\Other\Bruno Mars - The Lazy Song (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:32:02,crop,"D:\ai\GetVideo\Videos\Other\Calvin Harris, Rihanna - This Is What You Came For (Official Video).mp4",,ok,no bars
+2026-12-30 07:32:02,crop,D:\ai\GetVideo\Videos\Other\Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video].mp4,,ok,no bars
+2026-12-30 07:32:21,crop,D:\ai\GetVideo\Videos\Other\Christina Perri - A Thousand Years [Official Music Video].mp4,D:\ai\Karaoke\crops.txt,ok,0:134:1920:812 in 1920x1080
+2026-12-30 07:32:24,crop,D:\ai\GetVideo\Videos\Other\Clean Bandit - Rockabye (feat. Sean Paul & Anne-Marie) [Official Video].mp4,D:\ai\Karaoke\crops.txt,ok,0:136:1920:810 in 1920x1080
+2026-12-30 07:32:33,crop,D:\ai\GetVideo\Videos\Other\Coldplay - Hymn For The Weekend (Official Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:140:1920:800 in 1920x1080
+2026-12-30 07:32:49,crop,D:\ai\GetVideo\Videos\Other\Coldplay - Paradise (Official Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:132:1920:818 in 1920x1080
+2026-12-30 07:32:49,crop,D:\ai\GetVideo\Videos\Other\Coolio - Gangsta's Paradise (feat. L.V.) [Official Music Video].mp4,,ok,no bars
+2026-12-30 07:32:54,crop,D:\ai\GetVideo\Videos\Other\DJ Snake - Let Me Love You (Official Music Video) ft. Justin Bieber.mp4,D:\ai\Karaoke\crops.txt,ok,0:152:1920:776 in 1920x1080
+2026-12-30 07:33:10,crop,D:\ai\GetVideo\Videos\Other\DaBaby - POP DAT THANG.mp4,,ok,no bars
+2026-12-30 07:33:19,crop,D:\ai\GetVideo\Videos\Other\DaBaby - POP DAT THANG (David Guetta Mix).mp4,,ok,no bars
+2026-12-30 07:33:19,crop,D:\ai\GetVideo\Videos\Other\Drake - Hotline Bling (Official Audio).mp4,D:\ai\Karaoke\crops.txt,ok,420:0:1080:1080 in 1920x1080
+2026-12-30 07:33:36,crop,D:\ai\GetVideo\Videos\Other\Dua Lipa - New Rules (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:33:36,crop,D:\ai\GetVideo\Videos\Other\Eason陳奕迅 浮誇[HD].mp4,D:\ai\Karaoke\crops.txt,ok,0:12:854:456 in 854x480
+2026-12-30 07:33:39,crop,D:\ai\GetVideo\Videos\Other\Ed Sheeran - Shape of You (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:140:1920:800 in 1920x1080
+2026-12-30 07:33:44,crop,D:\ai\GetVideo\Videos\Other\Ellie Goulding - Love Me Like You Do (Official Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:142:1920:796 in 1920x1080
+2026-12-30 07:34:02,crop,D:\ai\GetVideo\Videos\Other\Fifth Harmony - Work from Home (Official Video) ft. Ty Dolla $ign.mp4,D:\ai\Karaoke\crops.txt,ok,0:44:1920:992 in 1920x1080
+2026-12-30 07:34:04,crop,D:\ai\GetVideo\Videos\Other\Fifth Harmony - Worth It (Official Video) ft. Kid Ink.mp4,,ok,no bars
+2026-12-30 07:34:13,crop,D:\ai\GetVideo\Videos\Other\French Montana - Unforgettable ft. Swae Lee.mp4,D:\ai\Karaoke\crops.txt,ok,0:138:1920:804 in 1920x1080
+2026-12-30 07:34:14,crop,D:\ai\GetVideo\Mandarin\G.E.M\G.E.M. 邓紫棋 - 再见 (Goodbye) Pinyin Simplified Chinese Lyrics HD.mp4,D:\ai\Karaoke\crops.txt,ok,56:94:1324:880 in 1440x1080
+2026-12-30 07:34:16,crop,D:\ai\GetVideo\Mandarin\G.E.M\G.E.M. 邓紫棋 - 多远都要在一起  (Long Distance) Pinyin Simplified Chinese Lyrics.mp4,D:\ai\Karaoke\crops.txt,ok,80:120:1279:808 in 1440x1080
+2026-12-30 07:34:38,crop,D:\ai\GetVideo\Mandarin\G.E.M\G.E.M. 鄧紫棋【自由的你 FREE TO BE YOU】啟程版 Official Lyric Video (4K).mp4,,ok,no bars
+2026-12-30 07:34:38,crop,D:\ai\GetVideo\Mandarin\G.E.M\G.E.M.【來自天堂的魔鬼 AWAY】Official MV [HD] 鄧紫棋.mp4,D:\ai\Karaoke\crops.txt,ok,0:216:1920:694 in 1920x1080
+2026-12-30 07:34:38,crop,D:\ai\GetVideo\Mandarin\G.E.M\G.E.M.【倒數 TIK TOK】Official MV [HD] 鄧紫棋.mp4,D:\ai\Karaoke\crops.txt,ok,0:130:1920:874 in 1920x1080
+2026-12-30 07:34:48,crop,D:\ai\GetVideo\Mandarin\G.E.M\G.E.M.【光年之外 LIGHT YEARS AWAY 】MV (電影《太空潛航者 Passengers》中文主題曲) [HD] 鄧紫棋.mp4,D:\ai\Karaoke\crops.txt,ok,0:132:1920:896 in 1920x1080
+2026-12-30 07:34:53,crop,D:\ai\GetVideo\Mandarin\G.E.M\G.E.M.鄧紫棋【句號 Full Stop】Official Music Video.mp4,D:\ai\Karaoke\crops.txt,ok,0:130:1920:818 in 1920x1080
+2026-12-30 07:35:05,crop,D:\ai\GetVideo\Mandarin\G.E.M\G.E.M.鄧紫棋【唯一 Only One】LIVE現場版 (時光音樂會 · 老友記 EP.4).mp4,,ok,no bars
+2026-12-30 07:35:13,crop,D:\ai\GetVideo\Videos\Other\Gotye - Somebody That I Used To Know (feat. Kimbra) [Official Music Video].mp4,,ok,no bars
+2026-12-30 07:35:36,crop,D:\ai\GetVideo\Videos\Other\Guns N' Roses - November Rain.mp4,D:\ai\Karaoke\crops.txt,ok,270:0:1388:1080 in 1920x1080
+2026-12-30 07:35:36,crop,D:\ai\GetVideo\Videos\Other\Hey Jude.mp4,,ok,no bars
+2026-12-30 07:35:36,crop,D:\ai\GetVideo\Videos\Other\I Know.mp4,,ok,no bars
+2026-12-30 07:35:38,crop,D:\ai\GetVideo\Videos\Other\Imagine Dragons - Believer (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:108:1920:864 in 1920x1080
+2026-12-30 07:35:51,crop,D:\ai\GetVideo\Videos\Other\In The End [Official HD Music Video] - Linkin Park.mp4,,ok,no bars
+2026-12-30 07:35:51,crop,"D:\ai\GetVideo\Videos\Other\Jessie J, Ariana Grande, Nicki Minaj - Bang Bang (Official Audio).mp4",D:\ai\Karaoke\crops.txt,ok,264:0:1404:1080 in 1920x1080
+2026-12-30 07:36:02,crop,D:\ai\GetVideo\Videos\Other\John Legend - All of Me (Official Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:148:1920:784 in 1920x1080
+2026-12-30 07:36:50,crop,D:\ai\GetVideo\Videos\Other\Justin Bieber - 'Sorry' (American Music Awards) 2015 ｜ Official.mp4,,ok,no bars
+2026-12-30 07:36:50,crop,D:\ai\GetVideo\Videos\Other\Justin Bieber - Baby ft. Ludacris.mp4,D:\ai\Karaoke\crops.txt,ok,0:72:1920:936 in 1920x1080
+2026-12-30 07:36:50,crop,D:\ai\GetVideo\Videos\Other\Justin Bieber - What Do You Mean？ (PURPOSE ： The Movement) (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:34:1920:1012 in 1920x1080
+2026-12-30 07:36:50,crop,D:\ai\GetVideo\Videos\Other\Justin Timberlake - CAN'T STOP THE FEELING! (from DreamWorks Animation's ＂TROLLS＂) (Official Video).mp4,D:\ai\Karaoke\crops.txt,ok,240:0:1440:1080 in 1920x1080
+2026-12-30 07:36:50,crop,D:\ai\GetVideo\Videos\Other\KATSEYE (캣츠아이) ＂PINKY UP＂ Official MV.mp4,,ok,no bars
+2026-12-30 07:37:04,crop,D:\ai\GetVideo\Videos\Other\Kacey Musgraves - Mexico Honey (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:37:04,crop,D:\ai\GetVideo\Videos\Other\Katy Perry   Dark Horse Official ft  Juicy _VEVO.mp4,,ok,no bars
+2026-12-30 07:37:31,crop,"D:\ai\GetVideo\Videos\Other\LMFAO - Party Rock Anthem ft. Lauren Bennett, GoonRock.mp4",,ok,no bars
+2026-12-30 07:37:31,crop,D:\ai\GetVideo\Videos\Other\Lady Gaga - Bad Romance (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:37:31,crop,"D:\ai\GetVideo\Videos\Other\Lady Gaga, Doechii - RUNWAY (Official Music Video).mp4",,ok,no bars
+2026-12-30 07:37:40,crop,D:\ai\GetVideo\Videos\Other\Macklemore And Ryan Lewis - Thrift Shop (Feat. Wanz) (Super Clean Music Video).mp4,,ok,no bars
+2026-12-30 07:37:53,crop,D:\ai\GetVideo\Videos\Other\Major Lazer & DJ Snake - Lean On (feat. MØ) [Official 4K Music Video].mp4,D:\ai\Karaoke\crops.txt,ok,0:132:1920:816 in 1920x1080
+2026-12-30 07:38:00,crop,D:\ai\GetVideo\Videos\Other\Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars.mp4,,ok,no bars
+2026-12-30 07:38:07,crop,D:\ai\GetVideo\Videos\Other\Maroon 5 - Girls Like You ft. Cardi B (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:38:27,crop,D:\ai\GetVideo\Videos\Other\Maroon 5 - Sugar (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:38:27,crop,D:\ai\GetVideo\Videos\Other\Marshmello - Alone (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:140:1920:800 in 1920x1080
+2026-12-30 07:38:44,crop,"D:\ai\GetVideo\Videos\Other\Mayday五月天 [ 後來的我們 Here, After, Us ] Official Music Video.mp4",,ok,no bars
+2026-12-30 07:38:44,crop,D:\ai\GetVideo\Videos\Other\Michael Jackson - Billie Jean (Official Video).mp4,,ok,no bars
+2026-12-30 07:38:49,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE - 僕のこと.mp4,D:\ai\Karaoke\crops.txt,ok,0:162:1920:754 in 1920x1080
+2026-12-30 07:38:57,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE – 「青と夏」 Official Lyric Video.mp4,,ok,no bars
+2026-12-30 07:39:10,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE「Brand New」Official Music Video.mp4,,ok,no bars
+2026-12-30 07:39:24,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE「GOOD DAY」Official Music Video.mp4,,ok,no bars
+2026-12-30 07:39:29,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE「Soranji」Official Music Video.mp4,,ok,no bars
+2026-12-30 07:39:38,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE「lulu.」Official Music Video.mp4,,ok,no bars
+2026-12-30 07:39:57,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE「ア・ポステリオリ」Official Music Video.mp4,,ok,no bars
+2026-12-30 07:40:03,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE「ケセラセラ」Official Music Video.mp4,,ok,no bars
+2026-12-30 07:40:09,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE「ダーリン」Official Music Video.mp4,,ok,no bars
+2026-12-30 07:40:29,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE「ライラック」Official Music Video.mp4,,ok,no bars
+2026-12-30 07:40:33,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE「共犯」Official Music Video.mp4,D:\ai\Karaoke\crops.txt,ok,0:138:1920:804 in 1920x1080
+2026-12-30 07:40:33,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE『エピソード』フル【歌詞付き】.mp4,,ok,no bars
+2026-12-30 07:40:47,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE『シンデレラ』フル【歌詞付き】.mp4,,ok,no bars
+2026-12-30 07:40:47,crop,D:\ai\GetVideo\Videos\Other\NIRVANA - Smells Like Teen Spirit (Remastered 2021) (HQ).mp4,D:\ai\Karaoke\crops.txt,ok,420:0:1080:1080 in 1920x1080
+2026-12-30 07:40:53,crop,D:\ai\GetVideo\Videos\Other\Numb (Official Music Video) [4K UPGRADE] – Linkin Park.mp4,D:\ai\Karaoke\crops.txt,ok,0:82:1920:916 in 1920x1080
+2026-12-30 07:41:20,crop,D:\ai\GetVideo\Videos\Other\Olivia Rodrigo - drop dead (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:41:20,crop,D:\ai\GetVideo\Videos\Other\Olivia Rodrigo - stupid song (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:41:20,crop,D:\ai\GetVideo\Videos\Other\OneRepublic - Counting Stars.mp4,D:\ai\Karaoke\crops.txt,ok,0:138:1920:804 in 1920x1080
+2026-12-30 07:41:40,crop,D:\ai\GetVideo\Videos\Other\P!nk - Just Give Me a Reason (Official Video) ft. Nate Ruess.mp4,D:\ai\Karaoke\crops.txt,ok,0:140:1920:800 in 1920x1080
+2026-12-30 07:41:41,crop,"D:\ai\GetVideo\Videos\Other\Post Malone, Swae Lee - Sunflower (Spider-Man： Into the Spider-Verse).mp4",D:\ai\Karaoke\crops.txt,ok,0:138:1920:806 in 1920x1080
+2026-12-30 07:41:49,crop,D:\ai\GetVideo\Videos\Other\Queen – Bohemian Rhapsody (Official Video Remastered).mp4,D:\ai\Karaoke\crops.txt,ok,278:0:1362:1080 in 1920x1080
+2026-12-30 07:42:02,crop,D:\ai\GetVideo\Videos\Other\ROLE MODEL - High Hopes 3000 (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:42:02,crop,D:\ai\GetVideo\Videos\Other\ROSÉ & Bruno Mars - APT. (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:42:11,crop,D:\ai\GetVideo\Videos\Other\Rag'n'Bone Man - Human (Official Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:146:1920:788 in 1920x1080
+2026-12-30 07:42:31,crop,D:\ai\GetVideo\Videos\Other\Rihanna - Diamonds.mp4,D:\ai\Karaoke\crops.txt,ok,0:220:1920:640 in 1920x1080
+2026-12-30 07:42:31,crop,D:\ai\GetVideo\Videos\Other\Shawn Mendes - Treat You Better.mp4,D:\ai\Karaoke\crops.txt,ok,0:142:1920:796 in 1920x1080
+2026-12-30 07:42:35,crop,"D:\ai\GetVideo\Videos\Other\Shawn Mendes, Camila Cabello - Señorita.mp4",D:\ai\Karaoke\crops.txt,ok,0:60:1920:960 in 1920x1080
+2026-12-30 07:42:55,crop,D:\ai\GetVideo\Videos\Other\Sia - Cheap Thrills (Official Lyric Video) ft. Sean Paul.mp4,D:\ai\Karaoke\crops.txt,ok,260:28:1374:1024 in 1920x1080
+2026-12-30 07:43:05,crop,D:\ai\GetVideo\Videos\Other\TONES AND I - DANCE MONKEY (OFFICIAL VIDEO).mp4,,ok,no bars
+2026-12-30 07:43:05,crop,D:\ai\GetVideo\Videos\Other\Taylor Swift - Blank Space (Taylor's Version) (Music Video 4K).mp4,D:\ai\Karaoke\crops.txt,ok,0:136:1920:808 in 1920x1080
+2026-12-30 07:43:05,crop,D:\ai\GetVideo\Videos\Other\Taylor Swift - Shake It Off (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:43:29,crop,D:\ai\GetVideo\Videos\Other\Taylor Swift-Shake It Off-English.mp4,D:\ai\Karaoke\crops.txt,ok,48:20:1614:956 in 1920x1080
+2026-12-30 07:43:29,crop,D:\ai\GetVideo\Videos\Other\Teddy Swims - Mr. Know It All.mp4,,ok,no bars
+2026-12-30 07:43:29,crop,"D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Tenbyouno Uta(点描の唄) - Mrs.GREEN APPLE, 井上苑子  Lyrics(歌詞付き).mp4",D:\ai\Karaoke\crops.txt,ok,60:172:1860:728 in 1920x1080
+2026-12-30 07:43:56,crop,D:\ai\GetVideo\Videos\Other\The Beatles - Hey Jude (lyrics).mp4,,ok,no bars
+2026-12-30 07:43:56,crop,D:\ai\GetVideo\Videos\Other\The Chainsmokers & Coldplay - Something Just Like This (Official Lyric Video).mp4,,ok,no bars
+2026-12-30 07:43:56,crop,D:\ai\GetVideo\Videos\Other\The Chainsmokers - Closer (Official Video) ft. Halsey.mp4,D:\ai\Karaoke\crops.txt,ok,0:100:1920:880 in 1920x1080
+2026-12-30 07:44:00,crop,D:\ai\GetVideo\Videos\Other\The Chainsmokers - Don't Let Me Down (Official Video) ft. Daya.mp4,D:\ai\Karaoke\crops.txt,ok,0:140:1920:800 in 1920x1080
+2026-12-30 07:44:11,crop,D:\ai\GetVideo\Videos\Other\The Weeknd - Save Your Tears (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:138:1920:804 in 1920x1080
+2026-12-30 07:44:19,crop,D:\ai\GetVideo\Videos\Other\The Weeknd - Starboy ft. Daft Punk (Official Video) ft. Daft Punk.mp4,,ok,no bars
+2026-12-30 07:44:24,crop,D:\ai\GetVideo\Videos\Other\The Weeknd - The Hills.mp4,D:\ai\Karaoke\crops.txt,ok,0:22:1920:1036 in 1920x1080
+2026-12-30 07:44:27,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Variety.mp4,,ok,no bars
+2026-12-30 07:44:43,crop,D:\ai\GetVideo\Videos\Other\Whitney Houston - I Will Always Love You (Official 4K Video).mp4,,ok,no bars
+2026-12-30 07:44:46,crop,D:\ai\GetVideo\Videos\Other\Wiz Khalifa - See You Again ft. Charlie Puth [Official Video] Furious 7 Soundtrack.mp4,D:\ai\Karaoke\crops.txt,ok,0:140:1920:800 in 1920x1080
+2026-12-30 07:44:47,crop,D:\ai\GetVideo\Videos\Other\YESUNG 예성 'Pedazos' MV.mp4,,ok,no bars
+2026-12-30 07:45:51,crop,D:\ai\GetVideo\Videos\Other\You're Wasting Your Money On Protein (NEW RESEARCH).mp4,,ok,no bars
+2026-12-30 07:45:51,crop,D:\ai\GetVideo\Videos\Other\ZAYN - Dusk Till Dawn (Official Video) ft. Sia.mp4,D:\ai\Karaoke\crops.txt,ok,0:146:1920:788 in 1920x1080
+2026-12-30 07:45:51,crop,D:\ai\GetVideo\Videos\Other\[原版伴奏] 陳奕迅 單車 (KTV 純音樂伴奏).mp4,D:\ai\Karaoke\crops.txt,ok,194:196:1454:672 in 1920x1080
+2026-12-30 07:45:51,crop,D:\ai\GetVideo\Videos\Other\a-ha - Take On Me (Official Video) [4K].mp4,,ok,no bars
+2026-12-30 07:45:51,crop,D:\ai\GetVideo\Videos\Other\mgk - FIX UR FACE (feat. Fred Durst) (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:46:06,crop,D:\ai\GetVideo\Videos\Other\twenty one pilots： Heathens (from Suicide Squad： The Album) [OFFICIAL VIDEO].mp4,,ok,no bars
+2026-12-30 07:46:19,crop,D:\ai\GetVideo\Videos\Other\《人啊人》Homo Sapiens 陳奕迅 Eason Chan [Official MV].mp4,,ok,no bars
+2026-12-30 07:46:19,crop,D:\ai\GetVideo\Videos\Other\《塵大師》陳奕迅 Eason Chan [Official MV].mp4,D:\ai\Karaoke\crops.txt,ok,0:138:1920:804 in 1920x1080
+2026-12-30 07:46:28,crop,D:\ai\GetVideo\Videos\Other\《孤勇者》（《英雄聯盟：雙城之戰》動畫劇集中文主題曲）陳奕迅 Eason Chan [Official MV].mp4,D:\ai\Karaoke\crops.txt,ok,0:164:1920:830 in 1920x1080
+2026-12-30 07:46:28,crop,D:\ai\GetVideo\Videos\Other\《是但求其愛》陳奕迅 Eason Chan [Official MV].mp4,,ok,no bars
+2026-12-30 07:46:41,crop,D:\ai\GetVideo\Videos\Other\《盲婚啞嫁》陳奕迅 Eason Chan [Official MV].mp4,D:\ai\Karaoke\crops.txt,ok,0:140:1920:862 in 1920x1080
+2026-12-30 07:46:43,crop,D:\ai\GetVideo\Videos\Other\《社交恐懼癌》陳奕迅 Eason Chan [Official MV].mp4,D:\ai\Karaoke\crops.txt,ok,0:60:1920:1000 in 1920x1080
+2026-12-30 07:46:56,crop,D:\ai\GetVideo\Videos\Other\《空城記》Something Missing 陳奕迅 Eason Chan [Official MV].mp4,D:\ai\Karaoke\crops.txt,ok,150:0:1620:1080 in 1920x1080
+2026-12-30 07:47:03,crop,D:\ai\GetVideo\Videos\Other\《致明日的舞》A DANCE FOR TOMORROW 陳奕迅 Eason Chan [Official MV].mp4,,ok,no bars
+2026-12-30 07:47:03,crop,D:\ai\GetVideo\Videos\Other\《黃偉文 十年選》陳奕迅 - 反高潮 HD.mp4,D:\ai\Karaoke\crops.txt,ok,264:0:912:1080 in 1440x1080
+2026-12-30 07:47:28,crop,D:\ai\GetVideo\JPop\Yorushika\ヨルシカ - 雲を抜け風下へ私だけ（OFFICIAL VIDEO）.mp4,,ok,no bars
+2026-12-30 07:47:28,crop,D:\ai\GetVideo\Videos\Other\不來也不去.mp4,D:\ai\Karaoke\crops.txt,ok,78:0:484:480 in 640x480
+2026-12-30 07:47:28,crop,D:\ai\GetVideo\Mandarin\Zhou Shen\周深 Charlie Zhou Shen《小美滿》【熱辣滾燙 YOLO OST 電影熱辣陪伴曲】Official Lyric Video.mp4,,ok,no bars
+2026-12-30 07:47:28,crop,D:\ai\GetVideo\Mandarin\Zhou Shen\周深9.06新歌《再一次見面》正式上線！🎉🎉🎉.mp4,,ok,no bars
+2026-12-30 07:47:28,crop,D:\ai\GetVideo\Videos\Other\夕陽無限好.mp4,,ok,no bars
+2026-12-30 07:47:31,crop,D:\ai\GetVideo\Videos\Other\幸福摩天輪 - 陳奕迅.mp4,D:\ai\Karaoke\crops.txt,ok,98:0:1083:720 in 1280x720
+2026-12-30 07:47:34,crop,D:\ai\GetVideo\Videos\Other\心的距離.mp4,,ok,no bars
+2026-12-30 07:47:35,crop,D:\ai\GetVideo\Videos\Other\怕死.mp4,,ok,no bars
+2026-12-30 07:47:36,crop,D:\ai\GetVideo\Videos\Other\最佳損友.mp4,,ok,no bars
+2026-12-30 07:47:40,crop,D:\ai\GetVideo\Videos\Other\最後派對.mp4,,ok,no bars
+2026-12-30 07:48:02,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\本と彗星 - Mrs. GREEN APPLE 【日本語字幕⧸歌詞動画】.mp4,,ok,no bars
+2026-12-30 07:48:02,crop,D:\ai\GetVideo\Videos\Other\李佳薇 Jess Lee〈甲乙丙丁 Strangers〉Official Lyric Video.mp4,,ok,no bars
+2026-12-30 07:48:02,crop,D:\ai\GetVideo\Videos\Other\李聖傑 Sam Lee【手放開】Official Music Video.mp4,D:\ai\Karaoke\crops.txt,ok,0:46:638:392 in 640x480
+2026-12-30 07:48:02,crop,D:\ai\GetVideo\Videos\Other\王菲 Faye Wong - 季候風 Monsoon (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:48:07,crop,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\禁じた遊び - Mrs. GREEN APPLE 【日本語字幕⧸歌詞動画】.mp4,D:\ai\Karaoke\crops.txt,ok,184:96:1736:866 in 1920x1080
+2026-12-30 07:48:14,crop,D:\ai\GetVideo\Videos\Other\米津玄師  Kenshi Yonezu - IRIS OUT.mp4,D:\ai\Karaoke\crops.txt,ok,0:138:1920:804 in 1920x1080
+2026-12-30 07:48:14,crop,D:\ai\GetVideo\Videos\Other\落花流水.mp4,,ok,no bars
+2026-12-30 07:48:14,crop,D:\ai\GetVideo\Videos\Other\裙下之臣--陳奕迅(from solidays disc1).mp4,D:\ai\Karaoke\crops.txt,ok,52:0:248:288 in 352x288
+2026-12-30 07:48:20,crop,D:\ai\GetVideo\Videos\Other\陳奕迅  ｜ 十面埋伏 (高清音).mp4,,ok,no bars
+2026-12-30 07:48:20,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 《六月飛霜》MV.mp4,D:\ai\Karaoke\crops.txt,ok,0:56:640:388 in 640x480
+2026-12-30 07:48:21,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 《苦瓜》MV.mp4,,ok,no bars
+2026-12-30 07:48:22,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 今天只做一件事.mp4,D:\ai\Karaoke\crops.txt,ok,80:0:480:480 in 640x480
+2026-12-30 07:48:22,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 今日 HD.mp4,,ok,no bars
+2026-12-30 07:48:24,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 太陽照常升起.mp4,D:\ai\Karaoke\crops.txt,ok,222:30:410:420 in 854x480
+2026-12-30 07:48:40,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 富士山下.mp4,D:\ai\Karaoke\crops.txt,ok,2:56:1894:1002 in 1920x1080
+2026-12-30 07:48:40,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 我的快樂時代 HD.mp4,D:\ai\Karaoke\crops.txt,ok,300:274:682:238 in 1280x720
+2026-12-30 07:48:54,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 淘汰 HD.mp4,,ok,no bars
+2026-12-30 07:48:54,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 粵語殘片 HD.mp4,D:\ai\Karaoke\crops.txt,ok,420:276:430:236 in 1280x720
+2026-12-30 07:48:57,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 與我常在.mp4,D:\ai\Karaoke\crops.txt,ok,176:216:1742:676 in 1920x1080
+2026-12-30 07:48:57,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 - 那一夜有沒有說.mp4,D:\ai\Karaoke\crops.txt,ok,140:0:360:480 in 640x480
+2026-12-30 07:49:23,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan  《主旋律》MV首播!!!.mp4,D:\ai\Karaoke\crops.txt,ok,0:132:1920:816 in 1920x1080
+2026-12-30 07:49:23,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 《四季》MV.mp4,,ok,no bars
+2026-12-30 07:49:38,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 一絲不掛 (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:160:1440:806 in 1440x1080
+2026-12-30 07:49:38,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 七百年後 (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:50:10,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 任我行 (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:50:10,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 每一個明天 (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,330:152:1528:776 in 1920x1080
+2026-12-30 07:50:10,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 沙龍 (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:50:13,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 無人之境 (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:132:1440:864 in 1440x1080
+2026-12-30 07:50:40,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 無條件 (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:50:40,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 重口味 (Official Music Video) (Full Version).mp4,,ok,no bars
+2026-12-30 07:50:40,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 阿牛 Aa  Ngau.mp4,D:\ai\Karaoke\crops.txt,ok,420:0:1080:1080 in 1920x1080
+2026-12-30 07:50:40,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 陀飛輪 (Official Music Video).mp4,D:\ai\Karaoke\crops.txt,ok,0:58:640:360 in 640x480
+2026-12-30 07:51:16,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan - 黑洞 (Official Music Video).mp4,,ok,no bars
+2026-12-30 07:51:16,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan 《可以了》 IT’S OVER  [Official MV].mp4,,ok,no bars
+2026-12-30 07:51:16,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan《Shall We Talk》[Lyrics MV].mp4,D:\ai\Karaoke\crops.txt,ok,2:0:1918:1030 in 1920x1080
+2026-12-30 07:51:16,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan《人來人往》[Official MV].mp4,D:\ai\Karaoke\crops.txt,ok,112:104:536:274 in 656x480
+2026-12-30 07:51:18,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan《單車》[Official MV].mp4,D:\ai\Karaoke\crops.txt,ok,18:192:1312:704 in 1350x1080
+2026-12-30 07:51:18,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan《忘記歌詞》Official 官方完整版 [首播] [MV].mp4,D:\ai\Karaoke\crops.txt,ok,8:122:640:238 in 656x480
+2026-12-30 07:51:18,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan《明年今日》[Official MV].mp4,,ok,no bars
+2026-12-30 07:51:36,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason Chan《漸漸》AM I ME - eason and the duo band [Official MV].mp4,,ok,no bars
+2026-12-30 07:51:38,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 Eason《我們萬歲》歌詞(lyrics).mp4,D:\ai\Karaoke\crops.txt,ok,72:0:1776:1080 in 1920x1080
+2026-12-30 07:51:38,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 天下無雙.mp4,D:\ai\Karaoke\crops.txt,ok,0:30:318:190 in 320x238
+2026-12-30 07:51:38,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 葡萄成熟時 MV.mp4,D:\ai\Karaoke\crops.txt,ok,0:34:448:294 in 448x336
+2026-12-30 07:51:41,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 ｜ 1874 (高清音).mp4,,ok,no bars
+2026-12-30 07:51:52,crop,D:\ai\GetVideo\Videos\Other\陳奕迅 ｜ Lonely Christmas (高清音).mp4,,ok,no bars
+2026-12-30 07:51:52,crop,D:\ai\GetVideo\Videos\Other\陳奕迅Eason Chan-歲月如歌(衝上雲霄II MV).mp4,D:\ai\Karaoke\crops.txt,ok,0:90:1280:582 in 1280x720
+2026-12-30 07:51:55,crop,D:\ai\GetVideo\Videos\Other\陳奕迅Eason Chan《大開眼戒》[Lyrics MV].mp4,D:\ai\Karaoke\crops.txt,ok,2:0:1918:1034 in 1920x1080
+2026-12-30 07:51:55,crop,D:\ai\GetVideo\Videos\Other\陳奕迅Eason Chan《防不勝防》[Lyrics MV].mp4,,ok,no bars
+2026-12-30 07:52:02,crop,D:\ai\GetVideo\Videos\Other\대성(DAESUNG) 'Universe' Official MV.mp4,,ok,no bars
+2026-12-30 08:02:50,years,D:\ai\GetVideo\Cantopop\MC\【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】 MC張天賦x Panther 陳蕾《永久損毀》MC Focus 2026.11.27 E=MC ² Macau｜#mc張天賦 #mc #張天賦 #永久損毁 #live #firstlive -> 2026
+2026-12-30 08:02:50,years,D:\ai\GetVideo\Cantopop\MC\【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707.mp3,D:\ai\Karaoke\years.txt,ok,MC/【4K】新歌首唱《牛馬哲學》MC張天賦 E=MC2 @20260707 -> 2026
+2026-12-30 08:03:04,lrc,D:\ai\Karaoke\Mandarin\En Wang Yien\跳楼机.lrc,/storage/85F8-1509/Karaoke/Mandarin/En Wang Yien/跳楼机.lrc,ok,7049 bytes
+2026-12-30 08:03:06,push,D:\ai\Karaoke\Mandarin\En Wang Yien\跳楼机.mp3,/storage/85F8-1509/Karaoke/Mandarin/En Wang Yien/跳楼机.mp3,ok,5084347 bytes
+2026-12-30 08:03:07,lrc,D:\ai\Karaoke\Mandarin\G.E.M\G.E.M. 邓紫棋 - 多远都要在一起  (Long Distance) Pinyin Simplified Chinese Lyrics.lrc,/storage/85F8-1509/Karaoke/Mandarin/G.E.M/G.E.M. 邓紫棋 - 多远都要在一起  (Long Distance) Pinyin Simplified Chinese Lyrics.lrc,ok,5175 bytes
+2026-12-30 08:03:14,push,D:\ai\Karaoke\Mandarin\G.E.M\G.E.M. 邓紫棋 - 多远都要在一起  (Long Distance) Pinyin Simplified Chinese Lyrics.mp3,/storage/85F8-1509/Karaoke/Mandarin/G.E.M/G.E.M. 邓紫棋 - 多远都要在一起  (Long Distance) Pinyin Simplified Chinese Lyrics.mp3,ok,5027929 bytes
+2026-12-30 08:03:16,video,D:\ai\GetVideo\Mandarin\G.E.M\G.E.M. 邓紫棋 - 多远都要在一起  (Long Distance) Pinyin Simplified Chinese Lyrics.mp4,/storage/85F8-1509/Karaoke/Mandarin/G.E.M/G.E.M. 邓紫棋 - 多远都要在一起  (Long Distance) Pinyin Simplified Chinese Lyrics.mp4,ok,5916839 bytes
+2026-12-30 08:03:16,lrc,D:\ai\Karaoke\Mandarin\Zhou Shen\周深 Charlie Zhou Shen《小美滿》【熱辣滾燙 YOLO OST 電影熱辣陪伴曲】Official Lyric Video.lrc,/storage/85F8-1509/Karaoke/Mandarin/Zhou Shen/周深 Charlie Zhou Shen《小美滿》【熱辣滾燙 YOLO OST 電影熱辣陪伴曲】Official Lyric Video.lrc,ok,6673 bytes
+2026-12-30 08:03:19,push,D:\ai\Karaoke\Mandarin\Zhou Shen\周深 Charlie Zhou Shen《小美滿》【熱辣滾燙 YOLO OST 電影熱辣陪伴曲】Official Lyric Video.mp3,/storage/85F8-1509/Karaoke/Mandarin/Zhou Shen/周深 Charlie Zhou Shen《小美滿》【熱辣滾燙 YOLO OST 電影熱辣陪伴曲】Official Lyric Video.mp3,ok,5354300 bytes
+2026-12-30 08:03:25,video,D:\ai\GetVideo\Mandarin\Zhou Shen\周深 Charlie Zhou Shen《小美滿》【熱辣滾燙 YOLO OST 電影熱辣陪伴曲】Official Lyric Video.mp4,/storage/85F8-1509/Karaoke/Mandarin/Zhou Shen/周深 Charlie Zhou Shen《小美滿》【熱辣滾燙 YOLO OST 電影熱辣陪伴曲】Official Lyric Video.mp4,ok,22455755 bytes
+2026-12-30 08:03:26,lrc,D:\ai\Karaoke\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE - 僕のこと.lrc,/storage/85F8-1509/Karaoke/JPop/Mrs. GREEN APPLE/Mrs. GREEN APPLE - 僕のこと.lrc,ok,7242 bytes
+2026-12-30 08:03:29,push,D:\ai\Karaoke\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE - 僕のこと.mp3,/storage/85F8-1509/Karaoke/JPop/Mrs. GREEN APPLE/Mrs. GREEN APPLE - 僕のこと.mp3,ok,7789925 bytes
+2026-12-30 08:03:58,video,D:\ai\GetVideo\JPop\Mrs. GREEN APPLE\Mrs. GREEN APPLE - 僕のこと.mp4,/storage/85F8-1509/Karaoke/JPop/Mrs. GREEN APPLE/Mrs. GREEN APPLE - 僕のこと.mp4,ok,88168302 bytes
+2026-12-30 08:03:59,lrc,D:\ai\Karaoke\JPop\Yorushika\ヨルシカ - 雲を抜け風下へ私だけ（OFFICIAL VIDEO）.lrc,/storage/85F8-1509/Karaoke/JPop/Yorushika/ヨルシカ - 雲を抜け風下へ私だけ（OFFICIAL VIDEO）.lrc,ok,4322 bytes
+2026-12-30 08:04:01,push,D:\ai\Karaoke\JPop\Yorushika\ヨルシカ - 雲を抜け風下へ私だけ（OFFICIAL VIDEO）.mp3,/storage/85F8-1509/Karaoke/JPop/Yorushika/ヨルシカ - 雲を抜け風下へ私だけ（OFFICIAL VIDEO）.mp3,ok,6469351 bytes
+2026-12-30 08:05:40,video,D:\ai\GetVideo\JPop\Yorushika\ヨルシカ - 雲を抜け風下へ私だけ（OFFICIAL VIDEO）.mp4,/storage/85F8-1509/Karaoke/JPop/Yorushika/ヨルシカ - 雲を抜け風下へ私だけ（OFFICIAL VIDEO）.mp4,ok,312044680 bytes
+2026-12-30 08:05:41,lrc,"D:\ai\Karaoke\English\Calvin Harris\Calvin Harris, Rihanna - This Is What You Came For (Official Video).lrc","/storage/85F8-1509/Karaoke/English/Calvin Harris/Calvin Harris, Rihanna - This Is What You Came For (Official Video).lrc",ok,3651 bytes
+2026-12-30 08:05:44,push,"D:\ai\Karaoke\English\Calvin Harris\Calvin Harris, Rihanna - This Is What You Came For (Official Video).mp3","/storage/85F8-1509/Karaoke/English/Calvin Harris/Calvin Harris, Rihanna - This Is What You Came For (Official Video).mp3",ok,6111518 bytes
+2026-12-30 08:07:11,video,"D:\ai\GetVideo\Videos\Other\Calvin Harris, Rihanna - This Is What You Came For (Official Video).mp4","/storage/85F8-1509/Karaoke/English/Calvin Harris/Calvin Harris, Rihanna - This Is What You Came For (Official Video).mp4",ok,209038004 bytes
+2026-12-30 08:07:12,lrc,D:\ai\Karaoke\English\Charlie Puth\Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video].lrc,/storage/85F8-1509/Karaoke/English/Charlie Puth/Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video].lrc,ok,6295 bytes
+2026-12-30 08:07:14,push,D:\ai\Karaoke\English\Charlie Puth\Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video].mp3,/storage/85F8-1509/Karaoke/English/Charlie Puth/Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video].mp3,ok,6066304 bytes
+2026-12-30 08:07:54,video,D:\ai\GetVideo\Videos\Other\Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video].mp4,/storage/85F8-1509/Karaoke/English/Charlie Puth/Charlie Puth - We Don't Talk Anymore (feat. Selena Gomez) [Official Video].mp4,ok,133224233 bytes
+2026-12-30 08:07:55,lrc,D:\ai\Karaoke\English\Ellie Goulding\Ellie Goulding - Love Me Like You Do (Official Video).lrc,/storage/85F8-1509/Karaoke/English/Ellie Goulding/Ellie Goulding - Love Me Like You Do (Official Video).lrc,ok,5473 bytes
+2026-12-30 08:07:58,push,D:\ai\Karaoke\English\Ellie Goulding\Ellie Goulding - Love Me Like You Do (Official Video).mp3,/storage/85F8-1509/Karaoke/English/Ellie Goulding/Ellie Goulding - Love Me Like You Do (Official Video).mp3,ok,5787242 bytes
+2026-12-30 08:08:38,video,D:\ai\GetVideo\Videos\Other\Ellie Goulding - Love Me Like You Do (Official Video).mp4,/storage/85F8-1509/Karaoke/English/Ellie Goulding/Ellie Goulding - Love Me Like You Do (Official Video).mp4,ok,132752641 bytes
+2026-12-30 08:08:39,lrc,D:\ai\Karaoke\English\The Chainsmokers\The Chainsmokers - Closer (Official Video) ft. Halsey.lrc,/storage/85F8-1509/Karaoke/English/The Chainsmokers/The Chainsmokers - Closer (Official Video) ft. Halsey.lrc,ok,5584 bytes
+2026-12-30 08:08:42,push,D:\ai\Karaoke\English\The Chainsmokers\The Chainsmokers - Closer (Official Video) ft. Halsey.mp3,/storage/85F8-1509/Karaoke/English/The Chainsmokers/The Chainsmokers - Closer (Official Video) ft. Halsey.mp3,ok,6042804 bytes
+2026-12-30 08:09:16,video,D:\ai\GetVideo\Videos\Other\The Chainsmokers - Closer (Official Video) ft. Halsey.mp4,/storage/85F8-1509/Karaoke/English/The Chainsmokers/The Chainsmokers - Closer (Official Video) ft. Halsey.mp4,ok,91932446 bytes
+2026-12-30 08:09:17,lrc,D:\ai\Karaoke\English\Tones And I\TONES AND I - DANCE MONKEY (OFFICIAL VIDEO).lrc,/storage/85F8-1509/Karaoke/English/Tones And I/TONES AND I - DANCE MONKEY (OFFICIAL VIDEO).lrc,ok,6077 bytes
+2026-12-30 08:09:19,push,D:\ai\Karaoke\English\Tones And I\TONES AND I - DANCE MONKEY (OFFICIAL VIDEO).mp3,/storage/85F8-1509/Karaoke/English/Tones And I/TONES AND I - DANCE MONKEY (OFFICIAL VIDEO).mp3,ok,5889126 bytes
+2026-12-30 08:10:45,video,D:\ai\GetVideo\Videos\Other\TONES AND I - DANCE MONKEY (OFFICIAL VIDEO).mp4,/storage/85F8-1509/Karaoke/English/Tones And I/TONES AND I - DANCE MONKEY (OFFICIAL VIDEO).mp4,ok,243463913 bytes
+2026-12-30 08:10:46,meta,D:\ai\Karaoke\crops.txt,/storage/85F8-1509/Karaoke/crops.txt,ok,
+2026-12-30 08:10:46,meta,D:\ai\Karaoke\titles.txt,/storage/85F8-1509/Karaoke/titles.txt,ok,
+2026-12-30 08:10:47,meta,D:\ai\Karaoke\years.txt,/storage/85F8-1509/Karaoke/years.txt,ok,
+2026-12-30 08:10:47,meta,D:\ai\Karaoke\static_videos.txt,/storage/85F8-1509/Karaoke/static_videos.txt,ok,
+2026-12-30 08:11:18,rescan,,,ok,songCount 679 -> 689
+2026-12-30 08:13:21,sync,192.168.3.79:5555,,skipped,box unreachable
+2026-12-30 08:13:21,sync,,,ok,"run finished: made 4, aligned 14, held 4, pushed 10 songs (1299 MB), failed 0, box connected, rescan ok (679 -> 689 songs), 225 min; old: pushed 0 songs (0 MB), box unreachable, pending 0, skipped for space 0; ATTENTION: HELD Mandarin/Wang Heye/【纯享版】容祖儿王赫野《嚣张》声线完美交织！唱出心底最卑微的爱人心事 #天赐的声音5 EP10 20240628: estimated timing: only 0 of 55 lines timed exactly and the Whisper-words method could not time it | HELD KPop/BTS/BTS (방탄소년단) 'MIC Drop (Steve Aoki Remix)' Official MV: estimated timing: only 0 of 43 lines timed exactly and the Whisper-words method could not time it | HELD English/Coldplay/Coldplay - Hymn For The Weekend (Official Video): estimated timing: only 25 of 53 lines timed exactly and the Whisper-words method could not time it | HELD English/Mark Ronson/Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars: estimated timing: only 38 of 114 lines timed exactly and the Whisper-words method could not time it"

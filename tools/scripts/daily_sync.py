@@ -560,7 +560,10 @@ def connect():
         rc, out = 1, "no address: not found by mDNS and not set in .env"
         if BOX:                                              # never call adb with an empty serial: it may pick another device
             try:
-                subprocess.run([ADB, "connect", BOX], capture_output=True, timeout=25, creationflags=NOWIN)
+                r = subprocess.run([ADB, "connect", BOX], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                   timeout=25, creationflags=NOWIN)
+                if "connected to" not in r.stdout:           # adb exits 0 even when it cannot connect
+                    lg.warning("adb connect: %s", (r.stdout + r.stderr).strip()[:150])
             except Exception as e:
                 lg.warning("adb connect: %s", e)
             rc, out = adb(["shell", "echo ok"], 20)
@@ -601,7 +604,19 @@ def api(path, tok, post=False):
 
 def app_running():
     """True / False, or None when the box did not give a clear answer."""
-    rc, out = adb(["shell", "pidof %s || echo none" % PKG], 20)
+    cmd = ["shell", "pidof %s || echo none" % PKG]
+    rc, out = adb(cmd, 20)
+    if rc != 0 and BOX:      # the connection can drop during a long run: reconnect once and ask again
+        lg.warning("app check failed (%s %s): reconnecting", rc, out.strip()[:100])
+        try:
+            subprocess.run([ADB, "disconnect", BOX], capture_output=True, timeout=25, creationflags=NOWIN)
+        except Exception as e:
+            lg.warning("adb disconnect: %s", e)
+        if not connect():    # looks the address up again: it may have changed
+            return None
+        rc, out = adb(cmd, 20)
+        if rc != 0:
+            lg.warning("app check failed again (%s %s)", rc, out.strip()[:100])
     out = out.strip()
     if rc == 0 and out == "none":
         return False
@@ -1001,7 +1016,6 @@ def push_meta():
 
 def rescan():
     try:
-        ok, why = idle()
         if app_running() is False:
             summary["rescan"] = "app not running (it scans at start)"
             log("rescan", "", "", "skipped", "app not running")
@@ -1015,6 +1029,7 @@ def rescan():
             except Exception as e:
                 lg.warning("could not check the app's song folder: %s", e)
         before = api("/api/state", tok).get("songCount")
+        ok, why = idle()     # last thing before the rescan: a song may have started meanwhile
         if not ok:
             summary["rescan"] = "skipped: TV busy"
             attention("a song started during the push: press Rescan on the phone page later")
