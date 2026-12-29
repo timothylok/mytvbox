@@ -540,7 +540,7 @@ The root folder was renamed and everything verified the same day: the 3 Task Sch
 - **Uncommitted change in `tools/scripts/daily_sync.py`** (file time 06:46; not made in the 2026-12-29 session): logs a failed `adb connect`, reconnects once when the app check fails, and checks idle just before the rescan. Dry runs at 06:46 and 06:50 connected to the box. A dry run does not push, so the fix is not proven; review and test it before committing.
 - `actions.csv` and `processed.csv` have the night's rows, uncommitted.
 - The Android 10 box was unreachable (parked).
-- **Next:** check that the 10 pending songs get pushed (next retry or 03:00 run); start Jellyfin on the PC and reopen the launcher.
+- **Next** (done or dropped, see the section below): the 10 pending songs were pushed and the change was committed; Jellyfin is uninstalled, so do not start it.
 
 ## 2026-12-30: nightly push missed, then fixed
 - The 03:00 run waited 2 hours on "cannot ask the box whether the app is running" and pushed nothing (likely a dropped adb connection; the old code did not log the error).
